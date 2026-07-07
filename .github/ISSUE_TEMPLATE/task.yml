@@ -1,0 +1,44 @@
+name: "🔧 작업 (Task)"
+description: "리팩토링, 세팅, 문서화 등 코드 작업을 등록합니다."
+title: "[TASK] "
+labels: ["type: 작업", "status: 검토필요"]
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        새 기능이나 버그 수정이 아닌 작업(세팅, 리팩토링, 문서화 등)을 등록해주세요.
+  - type: dropdown
+    id: task-category
+    attributes:
+      label: "작업 분류"
+      options:
+        - "리팩토링"
+        - "환경 세팅"
+        - "문서화"
+        - "테스트"
+        - "성능 최적화"
+        - "빌드 배포"
+        - "기타"
+    validations:
+      required: true
+  - type: textarea
+    id: task-description
+    attributes:
+      label: "작업 내용"
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: "필요한 이유"
+    validations:
+      required: false
+  - type: textarea
+    id: checklist
+    attributes:
+      label: "체크리스트"
+      placeholder: "완료해야 할 작업 항목을 줄바꿈으로 적어주세요"
+    validations:
+      required: false
