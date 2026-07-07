@@ -1,0 +1,53 @@
+name: "🎨 화면/UI 작업 요청"
+description: "특정 화면이나 UI 컴포넌트 작업을 요청합니다."
+title: "[UI] "
+labels: ["type: UI", "status: 검토필요"]
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        화면 단위 작업이나 UI 컴포넌트 제작/수정 요청을 등록해주세요.
+  - type: dropdown
+    id: screen
+    attributes:
+      label: "대상 화면"
+      options:
+        - "홈"
+        - "성적/학점"
+        - "AI 분석/추천"
+        - "마이페이지"
+        - "공통 컴포넌트"
+        - "기타"
+    validations:
+      required: true
+  - type: dropdown
+    id: api-integration
+    attributes:
+      label: "API 연동 필요 여부"
+      options:
+        - "필요"
+        - "불필요"
+        - "미정"
+    validations:
+      required: true
+  - type: textarea
+    id: ui-description
+    attributes:
+      label: "작업 내용"
+    validations:
+      required: true
+  - type: textarea
+    id: design-reference
+    attributes:
+      label: "디자인 레퍼런스"
+      placeholder: "Figma 링크나 참고 이미지를 첨부해주세요."
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: "추가 참고사항"
+    validations:
+      required: false
