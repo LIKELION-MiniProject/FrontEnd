@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 기능명세서 (Notion)
+    url: https://www.notion.so/PLACEHOLDER-feature-spec
+    about: 팀 기능명세서 링크로 교체해주세요
+  - name: API 명세서 (Notion)
+    url: https://www.notion.so/PLACEHOLDER-api-spec
+    about: API 명세서 링크로 교체해주세요
