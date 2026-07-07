@@ -8,8 +8,8 @@
 ## 팀 구성
 | 이름 | 역할 | 담당 영역 |
 | --- | --- | --- |
-| 원석 | PM + BE | 파운데이션·Auth/JWT·Course·AI 연동/추천 |
-| 은종 | BE | Profile·Certification·진단/GPA 규칙·Dashboard 집계 |
+| 송원석 | PM + BE | 파운데이션·Auth/JWT·Course·AI 연동/추천 |
+| 이은종 | BE | Profile·Certification·진단/GPA 규칙·Dashboard 집계 |
 | 황인서 | FE | 화면 구현 전체 |
 | 임신영 | Design | UI/UX, 여권 스탬프 컨셉 |
 
