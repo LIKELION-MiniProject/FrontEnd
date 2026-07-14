@@ -1,0 +1,392 @@
+/* 마이페이지 — 헤더 없이 사이드바 + 블루 풀블리드 (로그인과 동일 구조) */
+
+.mypage{
+    display:flex;
+
+    height:100vh;
+
+    background:#F7F8FB;
+}
+
+.mypage-content{
+    flex:1;
+
+    padding:48px 56px;
+    box-sizing:border-box;
+
+    background:linear-gradient(135deg, #2E55CE 0%, #163574 100%);
+
+    overflow-y:auto;
+}
+
+/* ---------------- 티켓 카드 ---------------- */
+
+.mypage-card{
+    position:relative;
+
+    max-width:1080px;
+    margin:0 auto;
+
+    padding:48px 56px 40px;
+    box-sizing:border-box;
+
+    background:#fff;
+
+    border-radius:24px;
+
+    box-shadow:0 12px 40px rgba(10,22,60,0.25);
+}
+
+/* 티켓 절취 노치 (좌우 반원) */
+.card-notch{
+    position:absolute;
+
+    top:150px;
+
+    width:28px;
+    height:28px;
+
+    border-radius:50%;
+
+    background:#264AB8;
+}
+
+.card-notch.left{ left:-14px; }
+.card-notch.right{ right:-14px; }
+
+/* ---------------- 카드 상단 ---------------- */
+
+.card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+}
+
+.mypage-card h1{
+    margin:0;
+
+    color:#1F3F8D;
+
+    font-size:28px;
+    font-weight:800;
+}
+
+.card-subtitle{
+    margin:8px 0 28px;
+
+    color:#98A2B3;
+
+    font-size:13px;
+}
+
+.stamp{
+    width:120px;
+    height:auto;
+
+    flex-shrink:0;
+
+    object-fit:contain;
+}
+
+.profile-row{
+    display:flex;
+    align-items:center;
+
+    gap:16px;
+}
+
+.avatar-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    gap:8px;
+}
+
+.avatar{
+    width:52px;
+    height:52px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+    overflow:hidden;
+
+    background:#EAF2FF;
+
+    color:#2452C7;
+
+    font-size:20px;
+    font-weight:700;
+}
+
+.avatar-img{
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+}
+
+.avatar-actions{
+    display:flex;
+
+    gap:6px;
+}
+
+.avatar-btn{
+    padding:5px 10px;
+
+    border:1px solid #D9DEE8;
+    border-radius:6px;
+
+    background:#fff;
+
+    color:#475467;
+
+    font-size:11.5px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    white-space:nowrap;
+}
+
+.avatar-btn:hover{
+    border-color:#2452C7;
+    color:#2452C7;
+}
+
+.avatar-btn--remove:hover{
+    border-color:#D92D20;
+    color:#D92D20;
+}
+
+.profile-name{
+    display:block;
+
+    color:#101828;
+
+    font-size:17px;
+    font-weight:700;
+
+    margin-bottom:6px;
+}
+
+.profile-meta{
+    color:#475467;
+
+    font-size:13px;
+}
+
+.meta-divider{
+    margin:0 10px;
+
+    color:#D0D5DD;
+}
+
+/* ---------------- 구분선 ---------------- */
+
+.dashed-divider{
+    margin:28px 0 32px;
+
+    border:none;
+    border-top:2px dashed #E4E9F2;
+}
+
+/* ---------------- 정보 2단 ---------------- */
+
+.info-columns{
+    display:flex;
+
+    gap:56px;
+}
+
+.info-col{
+    flex:1;
+    min-width:0;
+}
+
+.info-col:first-child{
+    padding-right:56px;
+
+    border-right:1px solid #EAECF0;
+}
+
+.info-col h2{
+    margin:0 0 24px;
+
+    color:#1F3F8D;
+
+    font-size:18px;
+    font-weight:700;
+}
+
+.field{
+    margin-bottom:22px;
+}
+
+.field-name{
+    display:block;
+
+    margin-bottom:8px;
+
+    color:#475467;
+
+    font-size:13px;
+    font-weight:500;
+}
+
+.field-value{
+    color:#2452C7;
+
+    font-size:14px;
+    font-weight:600;
+}
+
+/* ---------------- 입력 요소 ---------------- */
+
+.field input[type="text"],
+.field select{
+    width:100%;
+
+    height:42px;
+    padding:0 14px;
+    box-sizing:border-box;
+
+    border:1px solid #D9DEE8;
+    border-radius:8px;
+
+    background:#fff;
+
+    color:#344054;
+
+    font-size:13px;
+}
+
+.field input[type="text"]::placeholder{
+    color:#B8C0CC;
+}
+
+.field input[type="text"]:focus,
+.field select:focus{
+    outline:none;
+    border-color:#2452C7;
+}
+
+.field select:disabled{
+    background:#F2F4F7;
+    color:#98A2B3;
+}
+
+.field-pair{
+    display:flex;
+
+    gap:12px;
+}
+
+.field-pair select{
+    flex:1;
+}
+
+/* ---------------- 라디오 필 ---------------- */
+
+.radio-group{
+    display:flex;
+
+    gap:10px;
+}
+
+.radio-pill{
+    display:flex;
+    align-items:center;
+
+    gap:8px;
+
+    padding:10px 16px;
+
+    border:1px solid #D9DEE8;
+    border-radius:8px;
+
+    background:#fff;
+
+    color:#667085;
+
+    font-size:13px;
+
+    cursor:pointer;
+}
+
+.radio-pill input{
+    accent-color:#2452C7;
+
+    margin:0;
+}
+
+.radio-pill.checked{
+    border-color:#2452C7;
+
+    color:#2452C7;
+
+    font-weight:600;
+}
+
+/* ---------------- 하단 버튼 ---------------- */
+
+.card-actions{
+    position:relative;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    margin-top:16px;
+}
+
+.btn-primary{
+    height:40px;
+    padding:0 28px;
+
+    border:none;
+    border-radius:8px;
+
+    background:#5B84F4;
+
+    color:#fff;
+
+    font-size:14px;
+    font-weight:600;
+
+    cursor:pointer;
+}
+
+.btn-primary:hover{
+    background:#4C7DF0;
+}
+
+/* 수정하기는 가운데(card-actions center), 로그아웃은 오른쪽 끝에 고정 */
+.btn-logout{
+    position:absolute;
+    right:0;
+
+    height:40px;
+    padding:0 28px;
+
+    border:1px solid #D9DEE8;
+    border-radius:8px;
+
+    background:#fff;
+
+    color:#667085;
+
+    font-size:14px;
+    font-weight:600;
+
+    cursor:pointer;
+}
+
+.btn-logout:hover{
+    border-color:#D92D20;
+    color:#D92D20;
+}

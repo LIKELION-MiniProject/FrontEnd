@@ -1,0 +1,18 @@
+:root {
+  /* Layout */
+    --sidebar-width: 240px;
+    --color-bg-page: #f5f7fb;
+
+  /* Sidebar */
+    --color-sidebar-gradient-start: #21397b;
+    --color-sidebar-gradient-end: #365ec9;
+    --color-sidebar-active-bg: #2b59c9;
+    --color-sidebar-hover-bg: rgba(255, 255, 255, 0.08);
+    --color-sidebar-text: rgba(255, 255, 255, 0.85);
+    --color-sidebar-text-active: #ffffff;
+
+  /* Logo */
+    --color-logo-bg: #ffffff;
+    --color-logo-accent: #f5c518;
+    --color-logo-accent-secondary: #1e3a8a;
+}

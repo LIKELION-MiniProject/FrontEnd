@@ -1,0 +1,669 @@
+/* ================= 홈 대시보드 ================= */
+.home {
+  --home-navy: #22307a;
+  --home-blue: #2b59c9;
+  --home-blue-soft: #eef3fd;
+  --home-text: #333d51;
+  --home-text-sub: #7c8698;
+  --home-border: #e6eaf2;
+  --home-mint: #2fb5a8;
+  --home-gold: #d9a514;
+
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  color: var(--home-text);
+}
+
+.home-status {
+  padding: 60px 0;
+  text-align: center;
+  color: #7c8698;
+}
+
+/* ---------- 상단 타이틀 ---------- */
+.home-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.home-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: #1c2540;
+}
+
+.home-bell {
+  border: none;
+  background: none;
+  padding: 8px;
+  cursor: pointer;
+  color: #4a5568;
+  border-radius: 50%;
+}
+
+.home-bell:hover {
+  background: #eef1f7;
+}
+
+/* ================= 여권(티켓) 카드 ================= */
+.home-passport {
+  position: relative;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 6px 24px rgba(34, 48, 122, 0.08);
+  overflow: hidden;
+  /* 절취선 x 위치: 우측 패널 너비 + 패딩 */
+  --notch-right: 372px;
+  /* 상단 파란 밴드 높이 (절취선 색 전환 지점) */
+  --band-height: 67px;
+}
+
+/* 우측 절취선 — 밴드 포함 티켓 위→아래 끝까지 */
+.home-perforation {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: var(--notch-right);
+  border-left: 2px dashed #d7ddea;
+  pointer-events: none;
+}
+
+/* 파란 밴드 구간은 흰색 점선 */
+.home-perforation::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -2px;
+  height: var(--band-height);
+  border-left: 2px dashed rgba(255, 255, 255, 0.55);
+}
+
+.home-passport-band {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 36px;
+  background: linear-gradient(90deg, #1e3a8a 0%, #2b59c9 100%);
+  color: #ffffff;
+}
+
+.band-logo {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.band-divider {
+  width: 1px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.band-tagline {
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* 절취선 노치 (배경색 원으로 티켓 파임 표현) */
+.home-notch {
+  position: absolute;
+  right: calc(var(--notch-right) - 14px);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-bg-page, #f5f7fb);
+}
+
+.home-notch--top {
+  top: -14px;
+}
+
+.home-notch--bottom {
+  bottom: -14px;
+}
+
+/* ---------- 카드 본문 3분할 ---------- */
+.home-passport-body {
+  display: flex;
+  align-items: stretch;
+  padding: 32px 0;
+}
+
+.home-passport-summary {
+  flex: 0 0 auto;
+  margin: -32px 0; /* body 패딩 무시하고 절취선을 위아래 끝까지 */
+  padding: 40px 40px 40px 36px;
+  border-right: 2px dashed #d7ddea; /* 진행 현황 옆 절취선 */
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.home-passport-heading {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--home-navy);
+}
+
+/* 도넛 */
+.home-donut {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  align-self: center;
+}
+
+.home-donut svg {
+  width: 100%;
+  height: 100%;
+}
+
+.donut-track {
+  fill: none;
+  stroke: #e8edf7;
+  stroke-width: 14;
+}
+
+.donut-value {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.6s ease;
+}
+
+.home-donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.home-donut-center strong {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--home-blue);
+}
+
+.home-donut-center span {
+  font-size: 13px;
+  color: var(--home-text-sub);
+}
+
+/* ---------- 스탬프 그리드 ---------- */
+.home-stamps {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(96px, 1fr));
+  justify-items: center;
+  align-content: center;
+  row-gap: 30px;
+  column-gap: 8px;
+  padding: 0 24px;
+  min-width: 0;
+}
+
+.home-stamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+  color: #b3bac7; /* 스탬프 잉크 기본색 */
+}
+
+.home-stamp-img {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  display: block;
+  /* 기본은 흑백 — 요건 충족/초과 시에만 컬러로 전환 */
+  filter: grayscale(1);
+  opacity: 0.5;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+/* 요건 충족·초과: 컬러(민트/골드 스탬프)로 점등 */
+.home-stamp--complete .home-stamp-img,
+.home-stamp--gold .home-stamp-img {
+  filter: none;
+  opacity: 1;
+}
+
+.home-stamp-label {
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a5568;
+}
+
+.home-stamp-value {
+  margin: 0;
+  font-size: 13px;
+  color: var(--home-text-sub);
+}
+
+.home-stamp-value strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--home-blue);
+}
+
+/* variant: 완료(민트) */
+.home-stamp--complete .home-stamp-value strong,
+.home-stamp--complete .home-stamp-value span {
+  color: var(--home-mint);
+}
+
+/* variant: 골드 */
+.home-stamp--gold .home-stamp-value strong,
+.home-stamp--gold .home-stamp-value span {
+  color: var(--home-gold);
+}
+
+/* variant: 잠김 — 이미지 흑백 처리 */
+.home-stamp--locked .home-stamp-img {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.home-stamp-value--locked {
+  color: var(--home-blue);
+  line-height: 1;
+  padding-top: 3px;
+}
+
+/* ---------- 우측 목표 패널 ---------- */
+.home-passport-side {
+  flex: 0 0 340px;
+  padding: 0 28px 0 32px; /* 세로 절취선은 .home-perforation이 담당 */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.home-journey {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 4px 6px;
+}
+
+.home-journey-point {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.home-journey-point--to {
+  align-items: flex-end;
+}
+
+.journey-label {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--home-text-sub);
+}
+
+.journey-value {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1c2540;
+  white-space: nowrap;
+}
+
+/* 여정 트랙: 1-1 ~ 4-2 8등분 + 비행기 위치 */
+.home-journey-track {
+  flex: 1;
+  position: relative;
+  height: 20px;
+  margin: 0 10px;
+}
+
+.journey-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 2px dashed #c6d2ec;
+}
+
+.journey-tick {
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #c6d2ec;
+  transform: translate(-50%, -50%);
+}
+
+.journey-plane {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--home-blue);
+  background: #ffffff;
+  padding: 0 3px;
+  line-height: 0;
+}
+
+/* 목표 카드 */
+.home-goal-card {
+  border: 1px solid var(--home-border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  background: #ffffff;
+}
+
+.home-goal-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1c2540;
+}
+
+.home-goal-title svg {
+  color: var(--home-blue);
+  flex-shrink: 0;
+}
+
+.home-goal-card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.home-goal-card li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13px;
+  color: #5a6475;
+}
+
+.home-goal-card li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 7px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #9aa6bd;
+}
+
+.home-goal-empty {
+  margin: 0;
+  font-size: 13px;
+  color: #9aa6bd;
+}
+
+/* 성적 미입력 안내 */
+.home-data-notice {
+  border: 1px dashed #b9c6e4;
+  border-radius: 10px;
+  background: var(--home-blue-soft);
+  color: #40518a;
+  font-size: 12.5px;
+  line-height: 1.6;
+  text-align: left;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.home-data-notice span {
+  font-weight: 700;
+}
+
+.home-data-notice:hover {
+  filter: brightness(0.98);
+}
+
+/* AI 연동 전 placeholder */
+.home-ai-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 140px;
+  border: 1px dashed #ccd6ea;
+  border-radius: 12px;
+  color: #9aa6bd;
+  padding: 20px;
+  text-align: center;
+}
+
+.home-ai-placeholder p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ================= 하단 3카드 ================= */
+.home-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.1fr;
+  gap: 24px;
+}
+
+.home-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(34, 48, 122, 0.06);
+  padding: 26px 28px;
+  min-height: 240px;
+  box-sizing: border-box;
+}
+
+.home-card-label {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1c2540;
+}
+
+.home-card-headline {
+  margin: 0 0 14px;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--home-blue);
+}
+
+.home-card-desc {
+  margin: 0;
+  max-width: 300px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #5a6475;
+}
+
+.home-card-stamp {
+  position: absolute;
+  right: 24px;
+  bottom: 18px;
+  width: 88px;
+  height: 88px;
+  color: #b7c6e8;
+  fill: #b7c6e8;
+  transform: rotate(-12deg);
+}
+
+/* 추천 학습 전략 */
+.home-card-title {
+  margin: 0 0 18px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #1c2540;
+}
+
+.home-strategy-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.home-strategy-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #5a6475;
+}
+
+.strategy-check {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--home-blue);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+/* AI 분석 카드 */
+.home-card--ai {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.home-card-title--center {
+  text-align: center;
+}
+
+.home-ai-chip {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  margin: 6px 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-chip-core {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #4d7ce0 0%, #2b59c9 100%);
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(43, 89, 201, 0.35);
+}
+
+.ai-node {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9db8ef;
+}
+
+.ai-node::after {
+  content: "";
+  position: absolute;
+  background: #cdd9f4;
+}
+
+.ai-node--tl { top: 4px; left: 4px; }
+.ai-node--tr { top: 4px; right: 4px; }
+.ai-node--bl { bottom: 4px; left: 4px; }
+.ai-node--br { bottom: 4px; right: 4px; }
+
+.ai-node--tl::after,
+.ai-node--br::after { width: 14px; height: 2px; top: 2.5px; }
+.ai-node--tl::after { left: 7px; transform: rotate(45deg); }
+.ai-node--br::after { right: 7px; transform: rotate(45deg); }
+.ai-node--tr::after,
+.ai-node--bl::after { width: 14px; height: 2px; top: 2.5px; }
+.ai-node--tr::after { right: 7px; transform: rotate(-45deg); }
+.ai-node--bl::after { left: 7px; transform: rotate(-45deg); }
+
+.home-ai-button {
+  width: 100%;
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 0;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #5c88e8 0%, #3f6fdd 100%);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.home-ai-button:hover {
+  filter: brightness(1.06);
+}
+
+/* ================= 반응형 ================= */
+@media (max-width: 1400px) {
+  .home-stamps {
+    grid-template-columns: repeat(3, minmax(96px, 1fr));
+  }
+}
+
+@media (max-width: 1200px) {
+  .home-passport {
+    --notch-right: 0px;
+  }
+
+  .home-notch,
+  .home-perforation {
+    display: none;
+  }
+
+  .home-passport-body {
+    flex-wrap: wrap;
+    row-gap: 24px;
+  }
+
+  .home-passport-summary {
+    margin: 0;
+    padding: 8px 40px 8px 36px;
+    border-right: none;
+  }
+
+  .home-passport-side {
+    flex: 1 1 100%;
+    margin: 0 36px;
+    border-top: 2px dashed #d7ddea;
+    padding: 24px 0 0;
+  }
+
+  .home-bottom {
+    grid-template-columns: 1fr;
+  }
+}

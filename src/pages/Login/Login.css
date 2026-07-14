@@ -1,0 +1,190 @@
+/* 로그인 전용 페이지 — 헤더 없이 사이드바 + 풀블리드 콘텐츠 */
+
+.login-page{
+    display:flex;
+
+    height:100vh;
+
+    background:#F7F8FB;
+}
+
+.login-content{
+    position:relative;
+
+    flex:1;
+
+    overflow-y:auto;
+}
+
+/* ---------------- 상단 블루 밴드 ---------------- */
+
+.login-band{
+    height:44%;
+
+    background:linear-gradient(135deg, #2E55CE 0%, #163574 100%);
+}
+
+.login-band h1{
+    margin:0;
+    padding-top:110px;
+
+    color:#fff;
+
+    font-size:34px;
+    font-weight:700;
+
+    text-align:center;
+}
+
+/* ---------------- 로그인 카드 ---------------- */
+
+.login-card{
+    position:absolute;
+
+    top:200px;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:640px;
+    max-width:calc(100% - 48px);
+
+    padding:96px 110px 110px;
+    box-sizing:border-box;
+
+    background:#fff;
+
+    border-radius:24px;
+
+    box-shadow:0 12px 40px rgba(16,30,72,0.14);
+
+    display:flex;
+    flex-direction:column;
+}
+
+.login-field{
+    display:flex;
+    flex-direction:column;
+
+    gap:10px;
+
+    margin-bottom:24px;
+}
+
+.field-label{
+    color:#344054;
+
+    font-size:14px;
+    font-weight:600;
+}
+
+.login-field input{
+    height:48px;
+    padding:0 16px;
+
+    border:1px solid #D9DEE8;
+    border-radius:8px;
+
+    background:#fff;
+
+    color:#344054;
+
+    font-size:14px;
+}
+
+.login-field input::placeholder{
+    color:#B8C0CC;
+}
+
+.login-field input:focus{
+    outline:none;
+    border-color:#2452C7;
+}
+
+/* ---------------- 찾기 링크 ---------------- */
+
+.login-links{
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+
+    gap:10px;
+
+    margin-bottom:36px;
+}
+
+.link-btn{
+    border:none;
+    background:none;
+
+    padding:0;
+
+    color:#475467;
+
+    font-size:13px;
+
+    cursor:pointer;
+}
+
+.link-btn:hover{
+    color:#2452C7;
+    text-decoration:underline;
+}
+
+.link-divider{
+    color:#D0D5DD;
+
+    font-size:12px;
+}
+
+/* ---------------- 에러 ---------------- */
+
+.login-error{
+    margin:0 0 16px;
+
+    color:#D92D20;
+
+    font-size:13px;
+    font-weight:500;
+
+    text-align:center;
+}
+
+/* ---------------- 버튼 ---------------- */
+
+.btn-login,
+.btn-signup{
+    height:52px;
+
+    border-radius:8px;
+
+    font-size:15px;
+    font-weight:600;
+
+    cursor:pointer;
+}
+
+.btn-login{
+    border:none;
+
+    background:#5B84F4;
+
+    color:#fff;
+
+    margin-bottom:14px;
+}
+
+.btn-login:hover{
+    background:#4C7DF0;
+}
+
+.btn-signup{
+    border:1px solid #A8BEF5;
+
+    background:#fff;
+
+    color:#2452C7;
+}
+
+.btn-signup:hover{
+    background:#F4F9FF;
+}

@@ -1,0 +1,458 @@
+.grade-page{
+    padding:0;
+}
+
+.page-title{
+    color:#1F3F8D;
+    font-size:28px;
+    font-weight:700;
+    margin-bottom:32px;
+}
+
+.card-wrapper{
+    display:flex;
+    gap:40px;
+    align-items:stretch;
+}
+
+.grade-card{
+    flex:1;
+
+    background:#fff;
+
+    border:1px solid #E8ECF3;
+    border-radius:20px;
+
+    padding:36px;
+
+    display:flex;
+    flex-direction:column;
+
+    box-shadow:0 2px 8px rgba(0,0,0,0.04);
+}
+
+.grade-card h2{
+    color:#2452C7;
+    margin-bottom:12px;
+}
+
+.grade-card p{
+    color:#666;
+    margin-bottom:auto;
+}
+
+.grade-card button{
+    width:260px;
+    height:48px;
+
+    border-radius:10px;
+    border:1px solid #3B82F6;
+
+    background:#fff;
+    color:#2452C7;
+
+    font-weight:700;
+    cursor:pointer;
+
+    width:260px;
+    align-self:center;
+}
+
+.grade-card button:hover{
+    background:#2452C7;
+    color:white;
+}
+
+.card-image{
+    width:260px;
+    margin:30px auto 20px;
+}
+
+.card-footer{
+    margin-top:auto;
+
+    border-top:1px solid #E8EDF5;
+
+    padding-top:24px;
+
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.card-footer span{
+    color:#8A94A6;
+    font-size:14px;
+}
+
+.card-footer h3{
+    color:#1F4BB6;
+    font-size:24px;
+    font-weight:700;
+    text-align:center;
+    margin:20px 0 16px;
+}
+
+.empty-desc{
+    color:#6B7280;
+    font-size:15px;
+    line-height:1.6;
+    text-align:center;
+    margin-bottom:28px;
+}
+
+/* ==================== 입력된 상태 ==================== */
+
+.card-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:20px;
+}
+
+.card-head h2{
+    margin-bottom:0;
+}
+
+.edit-link{
+    border:none;
+    background:none;
+
+    padding:0;
+
+    color:#2452C7;
+
+    font-size:13px;
+    font-weight:600;
+
+    cursor:pointer;
+}
+
+.edit-link span{
+    font-size:15px;
+}
+
+.edit-link:hover{
+    text-decoration:underline;
+}
+
+/* ---------------- 도넛 ---------------- */
+
+.donut-wrap{
+    position:relative;
+
+    width:160px;
+    height:160px;
+
+    margin:8px auto 24px;
+}
+
+.donut{
+    width:100%;
+    height:100%;
+}
+
+.donut-center{
+    position:absolute;
+    inset:0;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    gap:2px;
+}
+
+.donut-center strong{
+    color:#2452C7;
+
+    font-size:26px;
+    font-weight:800;
+}
+
+.donut-center span{
+    color:#98A2B3;
+
+    font-size:11px;
+}
+
+/* ---------------- 요건별 이수 현황 ---------------- */
+
+.req-title{
+    margin:0 0 14px;
+
+    color:#344054;
+
+    font-size:14px;
+    font-weight:700;
+}
+
+.req-list{
+    display:flex;
+    flex-direction:column;
+
+    gap:10px;
+}
+
+.req-row{
+    display:flex;
+    align-items:center;
+
+    gap:14px;
+
+    padding:14px 16px;
+
+    border:1px solid #EEF1F6;
+    border-radius:12px;
+}
+
+.req-icon{
+    position:relative;
+
+    width:36px;
+    height:36px;
+
+    flex-shrink:0;
+}
+
+.req-icon-bg{
+    width:100%;
+    height:100%;
+
+    border-radius:50%;
+    object-fit:contain;
+
+    display:block;
+}
+
+/* 원 가운데 글리프 */
+.req-icon-fill{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+
+    width:55%;
+    height:55%;
+
+    object-fit:contain;
+}
+
+.req-label{
+    width:110px;
+    flex-shrink:0;
+}
+
+.req-label strong{
+    display:block;
+
+    color:#344054;
+
+    font-size:13px;
+    font-weight:700;
+}
+
+.req-label small{
+    color:#98A2B3;
+
+    font-size:10px;
+}
+
+.req-progress{
+    flex:1;
+    min-width:0;
+}
+
+.req-figure{
+    display:block;
+
+    margin-bottom:6px;
+
+    color:#475467;
+
+    font-size:12px;
+    font-weight:600;
+}
+
+.req-bar{
+    height:6px;
+
+    border-radius:3px;
+
+    background:#EEF1F6;
+
+    overflow:hidden;
+}
+
+.req-bar-fill{
+    height:100%;
+
+    border-radius:3px;
+
+    transition:width 0.4s ease;
+}
+
+.req-badge{
+    flex-shrink:0;
+
+    padding:7px 14px;
+
+    border:1px solid #D7E7FF;
+    border-radius:8px;
+
+    background:#F4F9FF;
+
+    color:#2452C7;
+
+    font-size:12px;
+    font-weight:600;
+}
+
+.req-badge.done{
+    border-color:#2452C7;
+
+    background:#2452C7;
+
+    color:#fff;
+}
+
+/* ---------------- 수강 내역 (입력된 상태) ---------------- */
+
+.semester-select{
+    width:140px;
+    height:38px;
+
+    padding:0 12px;
+
+    margin-bottom:20px;
+
+    border:1px solid #D9E4F7;
+    border-radius:8px;
+
+    background:#fff;
+
+    color:#344054;
+
+    font-size:13px;
+    font-weight:600;
+}
+
+.semester-select:focus{
+    outline:none;
+    border-color:#2452C7;
+}
+
+.hub-summary{
+    display:flex;
+
+    margin-bottom:20px;
+
+    border:1px solid #E8EDF5;
+    border-radius:12px;
+
+    overflow:hidden;
+}
+
+.hub-summary-item{
+    flex:1;
+
+    position:relative;
+
+    padding:16px 22px;
+}
+
+.hub-summary-item:not(:last-child)::after{
+    content:"";
+
+    position:absolute;
+
+    right:0;
+    top:14px;
+    bottom:14px;
+
+    width:1px;
+
+    background:#E8EDF5;
+}
+
+.hub-summary-item span{
+    display:block;
+
+    margin-bottom:8px;
+
+    color:#98A2B3;
+
+    font-size:11px;
+    font-weight:500;
+}
+
+.hub-summary-item strong{
+    color:#1F3F8D;
+
+    font-size:22px;
+    font-weight:700;
+}
+
+.hub-summary-item strong.gpa{
+    color:#2452C7;
+}
+
+.hub-summary-item small{
+    color:#98A2B3;
+
+    font-size:12px;
+    font-weight:600;
+}
+
+.hub-table{
+    width:100%;
+
+    border:1px solid #E8EDF5;
+    border-radius:12px;
+
+    border-collapse:separate;
+    border-spacing:0;
+
+    overflow:hidden;
+}
+
+.hub-table th{
+    padding:12px 14px;
+
+    background:#F4F9FF;
+
+    color:#344054;
+
+    font-size:12px;
+    font-weight:600;
+
+    text-align:center;
+}
+
+.hub-table td{
+    padding:12px 14px;
+
+    border-top:1px solid #EEF1F6;
+
+    color:#475467;
+
+    font-size:12px;
+
+    text-align:center;
+}
+
+.hub-table td.cat{
+    color:#98A2B3;
+}
+
+.hub-table td.name{
+    color:#2452C7;
+    font-weight:600;
+}
+
+.hub-table td.grade{
+    color:#2452C7;
+    font-weight:700;
+}
