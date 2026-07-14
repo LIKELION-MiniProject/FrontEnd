@@ -1,0 +1,113 @@
+.sidebar {
+  width: 220px;
+  min-width: 230px;
+  min-height: 100vh;
+
+  background: linear-gradient(180deg, #163574 0%, #145AD0 100%);
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 22px 20px;
+  box-sizing: border-box;
+
+  
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin-top: 8px;
+  margin-left: 6px;
+  margin-bottom: 56px;
+}
+
+.logoIcon {
+  width: 44px;
+  height: 44px;
+  background: var(--color-logo-bg);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logoText {
+  color: var(--color-sidebar-text-active);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  margin-top: 28px;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  height: 54px;
+  padding: 0 18px;
+
+  border-radius: 14px;
+
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 17px;
+  font-weight: 500;
+  text-decoration: none;
+
+  transition: all 0.2s ease;
+}
+
+.navItem:hover {
+   background-color: var(--color-sidebar-hover-bg);
+  color: var(--color-sidebar-text-active);
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+}
+
+.icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+
+.label {
+  white-space: nowrap;
+}
+
+.active {
+  background: #2d5fda;
+  color: #fff;
+  font-weight: 700;
+}
+
+.symbol {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.logoImage {
+  height: 44px;
+  object-fit: contain;
+}

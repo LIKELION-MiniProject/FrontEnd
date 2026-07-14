@@ -1,0 +1,15 @@
+.container{
+    margin-bottom:32px;
+}
+
+.container h1{
+    font-size:40px;
+    font-weight:800;
+    color:#1F3F8D;
+}
+
+.container p{
+    margin-top:8px;
+    color:#6B7280;
+    font-size:15px;
+}

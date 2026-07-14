@@ -1,0 +1,90 @@
+/* ================= 학기별 GPA 흐름 그래프 ================= */
+.gpa-chart-card {
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(34, 48, 122, 0.06);
+  padding: 24px 28px 18px;
+  box-sizing: border-box;
+}
+
+.gpa-chart-title {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #1c2540;
+}
+
+.gpa-chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 눈금선 */
+.gpa-grid-line {
+  stroke: #e6eaf2;
+  stroke-width: 1;
+  stroke-dasharray: 4 5;
+}
+
+/* 축 라벨 */
+.gpa-axis-label {
+  fill: #9aa6bd;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+/* 데이터 라인 */
+.gpa-line {
+  stroke: #5b86e5;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.gpa-line--predicted {
+  stroke-dasharray: 5 5;
+  opacity: 0.6;
+}
+
+.gpa-area {
+  stroke: none;
+}
+
+/* 포인트 */
+.gpa-dot {
+  fill: #ffffff;
+  stroke: #3f6fdd;
+  stroke-width: 3;
+}
+
+.gpa-dot--predicted {
+  stroke-dasharray: 3 2;
+  opacity: 0.7;
+}
+
+.gpa-value-label {
+  fill: #2b59c9;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+}
+
+/* 데이터 없을 때 안내 */
+.gpa-chart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 200px;
+  border: 1px dashed #ccd6ea;
+  border-radius: 12px;
+  color: #9aa6bd;
+  text-align: center;
+}
+
+.gpa-chart-empty p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+}

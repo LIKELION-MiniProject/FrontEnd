@@ -1,0 +1,387 @@
+/* ================= AI 과목 추천 (A안) ================= */
+.analysis {
+  --an-navy: #1c2540;
+  --an-blue: #2b59c9;
+  --an-blue-soft: #eef3fd;
+  --an-text: #333d51;
+  --an-text-sub: #7c8698;
+  --an-border: #e6eaf2;
+  --an-mint: #12b886;
+  --an-gold: #e79a12;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--an-text);
+}
+
+.an-status,
+.an-empty {
+  padding: 44px 0;
+  text-align: center;
+  color: var(--an-text-sub);
+  font-size: 14px;
+}
+
+.an-empty {
+  background: #ffffff;
+  border: 1px dashed #ccd6ea;
+  border-radius: 14px;
+  padding: 48px 24px;
+}
+
+/* ---------- 타이틀 + 배지 ---------- */
+.an-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.an-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--an-navy);
+}
+
+.an-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid var(--an-border);
+  border-radius: 12px;
+  padding: 9px 15px;
+  box-shadow: 0 2px 10px rgba(34, 48, 122, 0.05);
+}
+
+.an-badge-dot {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--an-mint);
+  flex-shrink: 0;
+}
+
+.an-badge--fallback .an-badge-dot {
+  background: var(--an-gold);
+}
+
+.an-badge-dot::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 4px;
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.an-badge div {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.an-badge strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--an-navy);
+}
+
+.an-badge span {
+  font-size: 11.5px;
+  color: var(--an-text-sub);
+}
+
+/* ---------- 세그먼트 토글 ---------- */
+.an-seg {
+  display: inline-flex;
+  align-self: flex-start;
+  border-radius: 11px;
+  background: #e9edf5;
+  padding: 4px;
+  gap: 2px;
+}
+
+.an-seg button {
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  color: #7a839a;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+/* 상태(정상/기본추천) — 작은 토글, 활성=흰색 */
+.an-seg--sm button {
+  padding: 6px 15px;
+  font-size: 12.5px;
+}
+
+.an-seg--sm button.on {
+  background: #ffffff;
+  color: var(--an-blue);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* 보기 모드(기본보기/분석비교) — 큰 토글, 활성=파랑 */
+.an-seg--mode button {
+  padding: 10px 22px;
+  font-size: 14px;
+}
+
+.an-seg--mode button.on {
+  background: linear-gradient(90deg, #5c88e8 0%, #3f6fdd 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(47, 109, 246, 0.3);
+}
+
+/* ---------- 상단 지표 4칸 ---------- */
+.an-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.an-stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #ffffff;
+  border: 1px solid var(--an-border);
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(34, 48, 122, 0.05);
+  padding: 18px 20px;
+}
+
+.an-stat-icon-slot {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--an-blue-soft);
+  flex-shrink: 0;
+}
+
+.an-stat-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.an-stat-label {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--an-text-sub);
+}
+
+.an-stat-value {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--an-navy);
+  line-height: 1.1;
+}
+
+.an-stat-caption {
+  font-size: 12px;
+  color: var(--an-text-sub);
+}
+
+/* ---------- 방향성 탭 ---------- */
+.an-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.an-tab {
+  border: none;
+  background: #eef1f7;
+  padding: 9px 18px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #5a6379;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.an-tab:hover {
+  background: #e4e9f3;
+}
+
+.an-tab--active {
+  background: linear-gradient(90deg, #5c88e8 0%, #3f6fdd 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(43, 89, 201, 0.25);
+}
+
+/* ---------- 방향 설명 / 주의 / 과목 적음 ---------- */
+.an-dir-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--an-text-sub);
+}
+
+.an-dir-caution {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #e03131;
+}
+
+.an-dir-thin {
+  margin: 0;
+  background: #fff6f6;
+  border: 1px dashed #f2b8b8;
+  color: #b23b3b;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 12.5px;
+}
+
+/* ---------- 추천 카드 목록 ---------- */
+.an-rec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.an-rec {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px 210px 1fr;
+  align-items: center;
+  gap: 20px;
+  background: #ffffff;
+  border: 1px solid var(--an-border);
+  border-radius: 16px;
+  box-shadow: 0 3px 14px rgba(34, 48, 122, 0.05);
+  padding: 15px 42px 15px 20px;
+}
+
+.an-rec-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--an-navy);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.an-rec-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.an-rec-tag {
+  align-self: flex-start;
+  background: #eef2fb;
+  color: #6b7488;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.an-rec-name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--an-navy);
+}
+
+.an-rec-credit {
+  font-size: 12.5px;
+  color: var(--an-text-sub);
+}
+
+/* 추천 이유 3열 */
+.an-rec-reasons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.an-reason {
+  min-width: 0;
+}
+
+.an-reason-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--an-navy);
+}
+
+.an-reason-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.an-reason-icon--mint {
+  background: var(--an-mint);
+}
+.an-reason-icon--blue {
+  background: #2f6df6;
+}
+.an-reason-icon--gold {
+  background: var(--an-gold);
+}
+
+.an-reason-text {
+  margin: 0;
+  padding-left: 32px; /* head 아이콘 폭만큼 들여쓰기 */
+  font-size: 12px;
+  line-height: 1.5;
+  color: #6b7488;
+}
+
+.an-rec-chevron {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #c2c9d6;
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* ================= 반응형 ================= */
+@media (max-width: 1200px) {
+  .an-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .an-rec {
+    grid-template-columns: 28px 1fr;
+    gap: 14px;
+  }
+
+  .an-rec-reasons {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

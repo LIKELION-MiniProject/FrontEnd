@@ -1,0 +1,278 @@
+/* ================= AI 분석 홈 (랜딩) ================= */
+.ah {
+  --ah-navy: #1c2540;
+  --ah-blue: #2b59c9;
+  --ah-text-sub: #7c8698;
+  --ah-border: #dbe4f7;
+  --ah-page-bg: var(--color-bg-page, #f5f7fb);
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: #333d51;
+}
+
+.ah-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--ah-navy);
+}
+
+/* ---------- 그리드: 행1(배너2) · 행2(그래프는 왼쪽 컬럼) ---------- */
+.ah-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  grid-template-rows: auto auto;
+  row-gap: 22px;
+  column-gap: 0; /* 기본(미완료)은 붙어 있음 */
+  align-items: stretch;
+}
+
+.ah-banner-diagnosis {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.ah-banner-ai {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.ah-chart-wrap {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+}
+
+/* 완료 시 절취선 따라 분리 */
+.ah-grid--complete {
+  column-gap: 26px;
+}
+
+/* ---------- 배너 카드 ---------- */
+.ah-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 6px 24px rgba(34, 48, 122, 0.08);
+  overflow: hidden;
+  border: 2px solid var(--ah-border);
+}
+
+/* 미완료(붙어 있음): 맞닿는 모서리는 각지고 가운데 경계선 제거 → 한 장의 티켓 */
+.ah-banner-diagnosis {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right: none;
+}
+
+.ah-banner-ai {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+/* 완료(잘림): 각 배너가 온전한 티켓 모양으로 분리 */
+.ah-grid--complete .ah-banner-diagnosis {
+  border-top-right-radius: 18px;
+  border-bottom-right-radius: 18px;
+  border-right: 2px solid var(--ah-border);
+}
+
+.ah-grid--complete .ah-banner-ai {
+  border-top-left-radius: 18px;
+  border-bottom-left-radius: 18px;
+}
+
+/* 절취 노치 — 맞닿았던 가장자리 위·아래를 배경색 원으로 파냄 */
+.ah-grid--complete .ah-banner-diagnosis::before,
+.ah-grid--complete .ah-banner-diagnosis::after,
+.ah-grid--complete .ah-banner-ai::before,
+.ah-grid--complete .ah-banner-ai::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ah-page-bg);
+  z-index: 2;
+}
+
+.ah-grid--complete .ah-banner-diagnosis::before {
+  top: -12px;
+  right: -12px;
+}
+.ah-grid--complete .ah-banner-diagnosis::after {
+  bottom: -12px;
+  right: -12px;
+}
+.ah-grid--complete .ah-banner-ai::before {
+  top: -12px;
+  left: -12px;
+}
+.ah-grid--complete .ah-banner-ai::after {
+  bottom: -12px;
+  left: -12px;
+}
+
+.ah-card-band {
+  background: linear-gradient(90deg, #2f55b8 0%, #3f6fdd 100%);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 15px 28px;
+}
+
+.ah-card--ai .ah-card-band {
+  text-align: center;
+}
+
+.ah-card-body {
+  position: relative;
+  padding: 28px 28px 26px;
+  display: flex;
+  flex-direction: column;
+  min-height: 210px;
+}
+
+.ah-card-body--center {
+  align-items: center;
+  text-align: center;
+}
+
+/* 스탬프 — 완료 시 찍힘 / 미완료 시 빈 칸(공간만 예약) */
+.ah-stamp,
+.ah-stamp-slot {
+  position: absolute;
+  top: 22px;
+  right: 28px;
+  width: 96px;
+  height: 96px;
+}
+
+.ah-stamp {
+  object-fit: contain;
+  /* 도장 찍히는 느낌 */
+  animation: ah-stamp-in 0.35s ease;
+}
+
+@keyframes ah-stamp-in {
+  0% { transform: scale(1.35) rotate(-8deg); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+.ah-card-headline {
+  margin: 0;
+  max-width: 440px;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--ah-navy);
+}
+
+.ah-card-headline--center {
+  max-width: none;
+}
+
+.ah-card-headline--empty {
+  font-size: 18px;
+  font-weight: 600;
+  color: #9aa6bd;
+}
+
+.ah-card-divider {
+  display: block;
+  height: 1px;
+  background: #e6eaf2;
+  margin: 18px 0 15px;
+  max-width: 360px;
+}
+
+.ah-card-body--center .ah-card-divider {
+  width: 260px;
+}
+
+.ah-card-sub {
+  margin: 0 0 22px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #6b7688;
+}
+
+.ah-card-sub--center {
+  margin-bottom: 24px;
+}
+
+.ah-card-btn {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+  min-width: 272px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #5c88e8 0%, #3f6fdd 100%);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.ah-card-body--center .ah-card-btn {
+  align-self: center;
+}
+
+.ah-card-btn:hover {
+  filter: brightness(1.06);
+}
+
+/* 그래프 카드 여백 축소(높이 절감) */
+.ah-chart-wrap .gpa-chart-card {
+  padding: 18px 24px 14px;
+}
+
+/* ================= 반응형 ================= */
+@media (max-width: 1100px) {
+  .ah-grid,
+  .ah-grid--complete {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+    row-gap: 22px;
+  }
+
+  .ah-banner-diagnosis,
+  .ah-banner-ai {
+    grid-column: 1;
+  }
+
+  .ah-banner-diagnosis {
+    grid-row: 1;
+  }
+  .ah-banner-ai {
+    grid-row: 2;
+  }
+  .ah-chart-wrap {
+    grid-row: 3;
+  }
+
+  /* 세로 배치에서는 각 배너를 온전한 카드로 */
+  .ah-banner-diagnosis,
+  .ah-grid--complete .ah-banner-diagnosis,
+  .ah-banner-ai,
+  .ah-grid--complete .ah-banner-ai {
+    border-radius: 18px;
+    border: 2px solid var(--ah-border);
+  }
+
+  .ah-grid--complete .ah-banner-diagnosis::before,
+  .ah-grid--complete .ah-banner-diagnosis::after,
+  .ah-grid--complete .ah-banner-ai::before,
+  .ah-grid--complete .ah-banner-ai::after {
+    display: none;
+  }
+}
