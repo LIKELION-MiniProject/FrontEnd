@@ -3,9 +3,10 @@
 }
 
 .page-title{
-    color:#1F3F8D;
-    font-size:28px;
-    font-weight:700;
+    color:#163574;
+    font-size:30px;
+    font-weight:580;
+    line-height:180%;
     margin-bottom:32px;
 }
 
@@ -342,6 +343,23 @@
 .semester-select:focus{
     outline:none;
     border-color:#2452C7;
+}
+
+/* 현재 학기 라벨 (대시보드는 현재 학기만 제공) */
+.semester-label{
+    display:inline-block;
+
+    margin-bottom:20px;
+    padding:8px 16px;
+
+    border:1px solid #D9E4F7;
+    border-radius:8px;
+
+    background:#F4F9FF;
+
+    color:#2452C7;
+    font-size:14px;
+    font-weight:700;
 }
 
 .hub-summary{

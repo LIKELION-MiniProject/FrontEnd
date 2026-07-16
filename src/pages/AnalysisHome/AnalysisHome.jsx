@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
-import { useAnalysisData } from "../../hooks/useAnalysisData";
-import { buildGpaTrendFromLocal } from "../../utils/gpaTrend";
+import { useDashboard } from "../../hooks/useDashboard";
+import { mapDashboardGpaTrend } from "../../utils/gpaTrend";
 import { loadLocal } from "../../utils/graduationProgress";
 import GpaTrendChart from "../../components/charts/GpaTrendChart";
 import MyStamp from "../../assets/stamps/MyStamp.png";
@@ -18,14 +18,18 @@ import "./AnalysisHome.css";
 
 function AnalysisHome() {
   const navigate = useNavigate();
-  const { data } = useAnalysisData();
+  const { data } = useDashboard();
 
-  const gpaTrend = buildGpaTrendFromLocal();
+  const gpaTrend = mapDashboardGpaTrend(data?.gpaTrend);
   const userName = loadLocal("passport_user", null)?.id ?? "학생";
-  const diagnosis = data?.diagnosis ?? null;
+  const persona = data?.persona ?? null;
+  /* persona → 진단 배너 요약 */
+  const diagnosis = persona
+    ? { summary: `${persona.label}이에요`, bannerSub: persona.description }
+    : null;
 
-  /* AI 분석 완료 여부 — 완료 시 티켓이 절취선 따라 잘리고 스탬프가 찍힌다 */
-  const isComplete = Boolean(data?.meta);
+  /* 분석 완료 여부(persona 존재) — 완료 시 티켓이 절취선 따라 잘리고 스탬프가 찍힌다 */
+  const isComplete = Boolean(persona);
 
   return (
     <div className="ah">

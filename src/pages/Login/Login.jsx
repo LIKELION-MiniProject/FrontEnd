@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Sidebar from "../../components/layout/Sidebar";
+import { login, fetchMe } from "../../api/auth";
 import "./Login.css";
 
 function Login() {
@@ -9,12 +10,13 @@ function Login() {
   const [userId, setUserId] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (userId.trim() === "") {
-      setError("아이디를 입력해주세요.");
+      setError("아이디(이메일)를 입력해주세요.");
       return;
     }
     if (password === "") {
@@ -22,9 +24,21 @@ function Login() {
       return;
     }
 
-    /* TODO: 로그인 API(POST /auth/login) 연동 — 현재는 mock */
-    localStorage.setItem("passport_user", JSON.stringify({ id: userId }));
-    navigate("/");
+    setError("");
+    setSubmitting(true);
+    try {
+      /* 로그인 화면의 "아이디" 칸은 이메일을 입력받는다 (백엔드 계약: email) */
+      await login(userId.trim(), password);
+      await fetchMe(); // profileId 확보
+      navigate("/");
+    } catch (err) {
+      setError(
+        err?.body?.message ||
+          "로그인에 실패했어요. 아이디(이메일)와 비밀번호를 확인해주세요."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -70,8 +84,8 @@ function Login() {
 
           {error && <p className="login-error">{error}</p>}
 
-          <button type="submit" className="btn-login">
-            로그인
+          <button type="submit" className="btn-login" disabled={submitting}>
+            {submitting ? "로그인 중..." : "로그인"}
           </button>
           <button
             type="button"

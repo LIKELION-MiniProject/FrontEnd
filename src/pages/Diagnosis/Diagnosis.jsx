@@ -1,15 +1,16 @@
 import { useNavigate } from "react-router-dom";
-import { useAnalysisData } from "../../hooks/useAnalysisData";
-import { buildGpaTrendFromLocal } from "../../utils/gpaTrend";
+import { useDashboard } from "../../hooks/useDashboard";
+import { useGpaTrend } from "../../hooks/useGpaTrend";
+import { mapDashboardGpaTrend } from "../../utils/gpaTrend";
 import GpaTrendChart from "../../components/charts/GpaTrendChart";
 import "./Diagnosis.css";
 
 /* ────────────────────────────────────────────────────────────
- * 성적 진단 결과
- *  - 종합 진단 / 추천 학습 전략 / 과목 영역별 강점 분석 → 전부 백엔드/AI 연동 자리
- *    (useAnalysisData). 값이 null 이면 자동으로 "연동 전/빈" 상태로 렌더.
- *  - 학기별 GPA 흐름 그래프는 성적 데이터 기반.
- *  - 스탬프/AI 그래픽은 디자인 시스템 PNG가 채울 placeholder 슬롯.
+ * 성적 진단 결과 (실 API: 대시보드 persona + gpaTrend)
+ *  - 종합 진단/추천 학습 전략/한눈에 요약 → dashboard.persona
+ *  - 학기별 GPA 흐름 → dashboard.gpaTrend (예측점 포함)
+ *  - 과목 영역별 강점 분석(영역별 GPA)은 현재 대시보드에 없음 → 빈 상태.
+ *    (별도 엔드포인트 확정 시 strengths 에 연결)
  * ──────────────────────────────────────────────────────────── */
 
 /* 영역별 막대 색상 (디자인 시안 기준) */
@@ -20,20 +21,35 @@ const STRENGTH_COLORS = {
   기타: "#f0c33c",
 };
 
+/* "AI 분석으로 더 알아보기" 안내(고정 UI 문구) */
+const AI_GUIDES = [
+  { title: "맞춤형 과목 추천", desc: "나의 성적과 이수 현황을 분석해 적합한 과목을 추천해드려요." },
+  { title: "학습 전략과 방향 제안", desc: "나의 성적과 이수 현황을 분석해 학습 방향을 제안해드려요." },
+  { title: "강점 및 성장 포인트 분석", desc: "나의 성적과 이수 현황을 분석해 강점과 성장 포인트를 짚어드려요." },
+];
+
 function EmptyBox({ children }) {
   return <div className="dg-empty">{children}</div>;
 }
 
 function Diagnosis() {
   const navigate = useNavigate();
-  const { data, loading } = useAnalysisData();
+  const { data, loading } = useDashboard();
+  const { data: gpaData } = useGpaTrend();
 
-  const gpaTrend = buildGpaTrendFromLocal();
-  const diagnosis = data?.diagnosis ?? null;
-  const strategies = data?.strategies ?? null;
-  const strengths = data?.strengths ?? null;
-  const summaryPoints = data?.summaryPoints ?? null;
-  const aiGuides = data?.aiGuides ?? null;
+  const gpaTrend = mapDashboardGpaTrend(data?.gpaTrend);
+  const persona = data?.persona ?? null;
+  /* persona(균형 성장형 등) → 종합 진단 카드 */
+  const diagnosis = persona
+    ? { type: persona.label, description: persona.description }
+    : null;
+  const strategies = persona?.strategies ?? null;
+  const summaryPoints = persona?.summary ?? null;
+  /* 영역별 강점 = gpa-trend 응답의 categoryGpa (전공/기초/교양/기타, gpa null → "-") */
+  const strengths = gpaData?.categoryGpa?.length
+    ? gpaData.categoryGpa.map((c) => ({ area: c.label, score: c.gpa }))
+    : null;
+  const aiGuides = AI_GUIDES;
 
   return (
     <div className="dg">
@@ -73,12 +89,14 @@ function Diagnosis() {
                         <div
                           className="dg-strength-fill"
                           style={{
-                            width: `${Math.min(100, (s.score / (s.scale || 4.5)) * 100)}%`,
+                            width: `${s.score != null ? Math.min(100, (s.score / 4.5) * 100) : 0}%`,
                             background: STRENGTH_COLORS[s.area] ?? "#5c88e8",
                           }}
                         />
                       </div>
-                      <span className="dg-strength-score">{s.score.toFixed(2)}</span>
+                      <span className="dg-strength-score">
+                        {s.score != null ? s.score.toFixed(2) : "-"}
+                      </span>
                     </div>
                   ))}
                 </div>

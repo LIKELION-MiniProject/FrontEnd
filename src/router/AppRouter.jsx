@@ -16,13 +16,13 @@ import Graduation from "../pages/Graduation/Graduation";
 function AppRouter() {
     return (
     <Routes>
-        {/* 로그인·마이페이지는 헤더 없는 전용 레이아웃 (자체적으로 Sidebar 포함) */}
+        {/* 로그인·회원가입·마이페이지는 헤더 없는 전용 레이아웃 (자체적으로 Sidebar 포함) */}
         <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
         <Route path="/mypage" element={<MyPage />} />
 
         <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
-        <Route path="/signup" element={<Signup />} />
         <Route path="/grade" element={<Grade />} />
 
         {/* AI 분석 섹션: 홈(랜딩) → 진단 결과 / 과목 추천(B안) */}
