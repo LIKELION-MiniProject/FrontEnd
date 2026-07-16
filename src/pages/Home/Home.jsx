@@ -182,7 +182,7 @@ function Home() {
     requirements,
     hasGradeData,
     remainingGoals,
-    semesterGoals,
+    
     diagnosis,
     strategies,
   } = data;
@@ -241,8 +241,9 @@ function Home() {
           <aside className="home-passport-side">
             <JourneyTrack journey={journey} />
             <GoalCard title="남은 목표" goals={remainingGoals} />
-            <GoalCard title="이번 학기 우선 목표" goals={semesterGoals} />
+            
           </aside>
+
         </div>
 
         {/* 티켓 절취선 (밴드 포함 티켓 전체 높이) + 노치 */}

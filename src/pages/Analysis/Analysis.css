@@ -40,9 +40,10 @@
 
 .an-title {
   margin: 0;
-  font-size: 28px;
-  font-weight: 800;
-  color: var(--an-navy);
+  font-size: 30px;
+  font-weight: 580;
+  line-height: 180%;
+  color: #163574;
 }
 
 .an-badge {
@@ -140,6 +141,36 @@
   background: linear-gradient(90deg, #5c88e8 0%, #3f6fdd 100%);
   color: #ffffff;
   box-shadow: 0 4px 12px rgba(47, 109, 246, 0.3);
+}
+
+/* 컨트롤 줄: 모드 토글(왼) + AI 분석 재분석 버튼(오) */
+.an-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.an-reanalyze {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 24px;
+  background: linear-gradient(90deg, #5c88e8 0%, #3f6fdd 100%);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.an-reanalyze:hover {
+  filter: brightness(1.06);
+}
+
+.an-reanalyze:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
 
 /* ---------- 상단 지표 4칸 ---------- */

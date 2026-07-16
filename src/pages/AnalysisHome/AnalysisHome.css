@@ -14,9 +14,10 @@
 
 .ah-title {
   margin: 0;
-  font-size: 28px;
-  font-weight: 800;
-  color: var(--ah-navy);
+  font-size: 30px;
+  font-weight: 580;
+  line-height: 180%;
+  color: #163574;
 }
 
 /* ---------- 그리드: 행1(배너2) · 행2(그래프는 왼쪽 컬럼) ---------- */

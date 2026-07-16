@@ -15,8 +15,9 @@
 .dg-title {
   margin: 0;
   font-size: 30px;
-  font-weight: 800;
-  color: var(--dg-navy);
+  font-weight: 580;
+  line-height: 180%;
+  color: #163574;
 }
 
 .dg-status {
