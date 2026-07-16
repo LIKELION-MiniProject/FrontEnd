@@ -4,6 +4,7 @@ import Layout from "../components/layout/Layout";
 import Home from "../pages/Home/Home";
 import Login from "../pages/Login/Login";
 import Signup from "../pages/Signup/Signup";
+import Onboarding from "../pages/Onboarding/Onboarding";
 import Grade from "../pages/Grade/Grade";
 import AnalysisHome from "../pages/AnalysisHome/AnalysisHome";
 import Diagnosis from "../pages/Diagnosis/Diagnosis";
@@ -19,6 +20,7 @@ function AppRouter() {
         {/* 로그인·회원가입·마이페이지는 헤더 없는 전용 레이아웃 (자체적으로 Sidebar 포함) */}
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
+        <Route path="/onboarding" element={<Onboarding />} />
         <Route path="/mypage" element={<MyPage />} />
 
         <Route element={<Layout />}>

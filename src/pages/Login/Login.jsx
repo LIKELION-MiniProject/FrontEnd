@@ -29,8 +29,8 @@ function Login() {
     try {
       /* 로그인 화면의 "아이디" 칸은 이메일을 입력받는다 (백엔드 계약: email) */
       await login(userId.trim(), password);
-      await fetchMe(); // profileId 확보
-      navigate("/");
+      const me = await fetchMe(); // profileId 확보
+      navigate(me?.profileId ? "/" : "/onboarding"); // 프로필 없으면 온보딩
     } catch (err) {
       setError(
         err?.body?.message ||

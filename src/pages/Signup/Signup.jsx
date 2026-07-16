@@ -73,13 +73,14 @@ function Signup() {
         nickname: form.name.trim(),
       });
 
-      /* 가입 성공 → 바로 로그인해서 홈으로 */
+      /* 가입 성공 → 바로 로그인 */
       await login(form.email.trim(), form.password);
-      await fetchMe();
+      const me = await fetchMe();
       if (photo) localStorage.setItem(PHOTO_KEY, photo);
-      /* 가입 시 고른 전공을 로컬 보관 → 마이페이지에서 백엔드 전공이 없을 때 대신 표시 */
+      /* 가입 시 고른 전공을 로컬 보관 → 온보딩/마이페이지에서 대신 표시 */
       if (form.major) localStorage.setItem("passport_local_major", form.major);
-      navigate("/");
+      /* 신규 가입은 아직 프로필이 없다 → 온보딩으로 유도(프로필 생성) */
+      navigate(me?.profileId ? "/" : "/onboarding");
     } catch (err) {
       const msg = err?.body?.message || "";
       if (err?.status === 409 || /이미|중복|exist/i.test(msg)) {

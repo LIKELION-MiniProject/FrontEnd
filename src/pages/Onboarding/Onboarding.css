@@ -1,0 +1,113 @@
+/* 프로필 온보딩 — 로그인/회원가입과 동일한 비주얼 언어 (사이드바 + 블루 밴드 + 카드) */
+
+.onboarding-page{
+    display:flex;
+    height:100vh;
+    background:#F7F8FB;
+}
+
+.onboarding-content{
+    position:relative;
+    flex:1;
+    overflow-y:auto;
+}
+
+.onboarding-band{
+    height:44%;
+    background:linear-gradient(135deg, #2E55CE 0%, #163574 100%);
+}
+
+.onboarding-band h1{
+    margin:0;
+    padding-top:100px;
+    color:#fff;
+    font-size:34px;
+    font-weight:700;
+    text-align:center;
+}
+
+.onboarding-band p{
+    margin:14px 0 0;
+    color:#D6E0FA;
+    font-size:15px;
+    text-align:center;
+}
+
+.onboarding-card{
+    position:absolute;
+    top:210px;
+    left:50%;
+    transform:translateX(-50%);
+    width:640px;
+    max-width:calc(100% - 48px);
+    padding:64px 110px 80px;
+    box-sizing:border-box;
+    background:#fff;
+    border-radius:24px;
+    box-shadow:0 12px 40px rgba(16,30,72,0.14);
+    display:flex;
+    flex-direction:column;
+}
+
+.onboarding-field{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-bottom:22px;
+}
+
+.onboarding-field .field-label{
+    color:#344054;
+    font-size:14px;
+    font-weight:600;
+}
+
+.onboarding-field input,
+.onboarding-field select{
+    height:48px;
+    padding:0 16px;
+    border:1px solid #D9DEE8;
+    border-radius:8px;
+    background:#fff;
+    color:#344054;
+    font-size:14px;
+}
+
+.onboarding-field input::placeholder{
+    color:#B8C0CC;
+}
+
+.onboarding-field input:focus,
+.onboarding-field select:focus{
+    outline:none;
+    border-color:#2452C7;
+}
+
+.onboarding-error{
+    margin:0 0 16px;
+    color:#D92D20;
+    font-size:13px;
+    font-weight:500;
+    text-align:center;
+}
+
+.btn-onboarding{
+    height:52px;
+    margin-top:6px;
+    border:none;
+    border-radius:8px;
+    background:#5B84F4;
+    color:#fff;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.btn-onboarding:hover{
+    background:#4C7DF0;
+}
+
+.btn-onboarding:disabled{
+    background:#A8BEF5;
+    cursor:default;
+}
