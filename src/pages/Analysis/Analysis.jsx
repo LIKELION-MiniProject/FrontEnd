@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { getRecommendations, runRecommendations } from "../../api/recommendations";
 import { REASON_TYPES } from "../../constants/analysis";
+import StatusOverlay from "../../components/common/StatusOverlay";
 import "./Analysis.css";
 
 /* ────────────────────────────────────────────────────────────
@@ -164,9 +165,26 @@ function Analysis() {
         )}
       </div>
 
-      {loading && <div className="an-status">AI 분석 결과를 불러오는 중...</div>}
+      {/* AI 분석 실행/불러오는 중 → 전체 화면 로딩 오버레이 */}
+      {(loading || reanalyzing) && (
+        <StatusOverlay
+          variant="loading"
+          title="AI로 분석하고 있어요"
+          sub="조금만 기다려주세요"
+        />
+      )}
 
-      {!loading && (error || !data) && (
+      {/* 오류 → 전체 화면 오류 모달 (확인 시 닫힘) */}
+      {error && (
+        <StatusOverlay
+          variant="error"
+          title="문제가 발생했어요"
+          sub="잠시 후 다시 시도해주세요"
+          onConfirm={() => setError(null)}
+        />
+      )}
+
+      {!loading && !error && !data && (
         <div className="an-status">
           아직 AI 분석 결과가 없어요. "AI 분석" 버튼으로 분석을 실행해보세요.
         </div>

@@ -16,7 +16,7 @@ function Login() {
     e.preventDefault();
 
     if (userId.trim() === "") {
-      setError("아이디(이메일)를 입력해주세요.");
+      setError("가입 이메일을 입력해주세요.");
       return;
     }
     if (password === "") {
@@ -34,7 +34,7 @@ function Login() {
     } catch (err) {
       setError(
         err?.body?.message ||
-          "로그인에 실패했어요. 아이디(이메일)와 비밀번호를 확인해주세요."
+          "로그인에 실패했어요. 이메일과 비밀번호를 확인해주세요."
       );
     } finally {
       setSubmitting(false);
@@ -75,16 +75,6 @@ function Login() {
             />
           </label>
 
-          <div className="login-links">
-            {/* TODO: 아이디/비밀번호 찾기 기능 연결 */}
-            <button type="button" className="link-btn">
-              아이디 찾기
-            </button>
-            <span className="link-divider">|</span>
-            <button type="button" className="link-btn">
-              비밀번호 찾기
-            </button>
-          </div>
 
           {error && <p className="login-error">{error}</p>}
 

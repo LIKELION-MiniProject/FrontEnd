@@ -3,11 +3,12 @@
 }
 
 .page-title{
-    color:#163574;
-    font-size:30px;
-    font-weight:580;
-    line-height:180%;
-    margin-bottom:32px;
+
+  margin-bottom: 17px;
+  font-size: 30px;
+  font-weight: 650;
+  line-height: 150%;
+  color: #163574;
 }
 
 .card-wrapper{
