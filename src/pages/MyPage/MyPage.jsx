@@ -15,8 +15,8 @@ const DOUBLE_MAJOR_TYPES = ["해당 없음", "복수전공", "융복합전공"];
 const THIS_YEAR = new Date().getFullYear();
 const GRAD_YEARS = Array.from({ length: 8 }, (_, i) => `${THIS_YEAR + i}년`);
 
-/* TODO: 실제 지도교수 명단으로 교체 (임시 더미) */
-const ADVISORS = ["강민수", "김민준", "이서연", "박지훈", "최수아"];
+/* 지도교수 명단 */
+const ADVISORS = ["정재효", "박주용", "정명애", "김규동", "정동근", "이지연", "김규호"];
 
 /* 학과코드 ↔ 한글 라벨 */
 const DEPT_TO_LABEL = { BIGDATA_AI: "빅데이터인공지능전공" };
