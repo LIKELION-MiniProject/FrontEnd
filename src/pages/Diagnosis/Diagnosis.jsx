@@ -1,6 +1,8 @@
 import { useNavigate } from "react-router-dom";
 import { useDashboard } from "../../hooks/useDashboard";
 import { useGpaTrend } from "../../hooks/useGpaTrend";
+import { useDiagnosis } from "../../hooks/useDiagnosis";
+import { normalizeCategoryProgress } from "../../api/diagnosis";
 import { mapDashboardGpaTrend } from "../../utils/gpaTrend";
 import GpaTrendChart from "../../components/charts/GpaTrendChart";
 import StatusOverlay from "../../components/common/StatusOverlay";
@@ -37,6 +39,10 @@ function Diagnosis() {
   const navigate = useNavigate();
   const { data, loading } = useDashboard();
   const { data: gpaData } = useGpaTrend();
+  const { data: diagData } = useDiagnosis();
+
+  /* 이수구분별 진척 (전공기초 포함 6종 · GET /profiles/{id}/diagnosis) */
+  const categoryProgress = normalizeCategoryProgress(diagData);
 
   /* 로딩 → 전체 화면 오버레이 모달 */
   if (loading) {
@@ -90,6 +96,27 @@ function Diagnosis() {
 
           {/* 학기별 GPA 흐름 */}
           <GpaTrendChart points={gpaTrend.points} scale={gpaTrend.scale} />
+
+          {/* 이수구분별 이수 현황 (전공기초 포함 6종) */}
+          <section className="dg-card">
+            <p className="dg-card-label">이수구분별 이수 현황</p>
+            <div className="dg-cat-list">
+              {categoryProgress.map((c) => {
+                const ratio = c.required > 0 ? Math.min(1, c.earned / c.required) : 0;
+                return (
+                  <div className="dg-cat-row" key={c.code}>
+                    <span className="dg-cat-label">{c.label}</span>
+                    <div className="dg-cat-track">
+                      <div className="dg-cat-fill" style={{ width: `${ratio * 100}%` }} />
+                    </div>
+                    <span className="dg-cat-figure">
+                      {c.earned} / {c.required}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
 
           {/* 과목 영역별 강점 분석 */}
           <section className="dg-card">

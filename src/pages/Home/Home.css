@@ -137,10 +137,8 @@
 .home-passport-summary {
   flex: 0 0 320px;
   margin: -22px 0; /* body 패딩 무시하고 절취선을 위아래 끝까지 */
-  padding: 26px 36px;
   border-right: 1.5px solid #e6eaf2; /* 진행 현황 옆 구분선(절취선 아님) */
-  display: flex;
-  flex-direction: column;
+
   gap: 16px;
 }
 
@@ -150,13 +148,15 @@
   font-weight: 700;
   line-height: 1.45;
   color: var(--home-navy);
+  margin-left: 30px;
+  margin-top: 20px;
 }
 
 /* 도넛 */
 .home-donut {
   margin-top: 10px;
   position: relative;
-  width: 160px;
+  width: 300px;
   height: 148px;
   align-self: center;
 }
@@ -660,7 +660,7 @@
   margin: 0;
   font-size: 32px;
   font-weight: 700;
-  color: #1c2540;
+  color: #163574;
 }
 
 .home-hero-desc {

@@ -15,8 +15,8 @@
 .ah-title {
   margin: 0;
   font-size: 30px;
-  font-weight: 580;
-  line-height: 180%;
+  font-weight: 701;
+  line-height: 120%;
   color: #163574;
 }
 
@@ -49,7 +49,6 @@
   position: relative;
   display: flex;
   background: #ffffff;
-  border: 2px solid var(--ah-border);
   border-radius: 18px;
   box-shadow: 0 6px 24px rgba(34, 48, 122, 0.08);
   overflow: hidden;
@@ -228,6 +227,7 @@
 
 .ah-card-body--center .ah-card-btn {
   align-self: center;
+  justify-content: center;
 }
 
 .ah-card-btn:hover {
@@ -256,8 +256,8 @@
 .ah-hero-title {
   margin: 0;
   font-size: 23px;
-  font-weight: 700;
-  color: var(--ah-navy);
+  font-weight: 701;
+  color: #163574;
 }
 
 .ah-hero-desc {
@@ -307,7 +307,7 @@
   margin: 0 0 14px;
   font-size: 17px;
   font-weight: 700;
-  color: #1c2540;
+  color: #163574;
 }
 
 /* 추천 학습 전략 리스트 */
@@ -390,3 +390,6 @@
     grid-row: 3;
   }
 }
+  .ah-card-headline.ah-card-headline--center{
+    color: #163574;
+  }

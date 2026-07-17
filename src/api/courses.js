@@ -12,6 +12,17 @@ import { getProfileId } from "./session";
  *   ⚠ grade 는 "A" 형태로 보낸다("A0" 보내면 400).
  */
 export async function getCourses() {
+  /* ===== TEMP(테스트용) — 검증 후 제거 ===== */
+  if (typeof localStorage !== "undefined" && localStorage.getItem("gi_test")) {
+    return [
+      { id: 1, name: "데이터분석기초", credit: 3, category: "MAJOR_REQUIRED", grade: "A", year: 2026, semester: 1, retake: false },
+      { id: 2, name: "이산수학", credit: 3, category: "MAJOR_REQUIRED", grade: "A", year: 2026, semester: 1, retake: false },
+      { id: 3, name: "객체지향프로그래밍", credit: 3, category: "MAJOR_ELECTIVE", grade: "A", year: 2026, semester: 1, retake: false },
+      { id: 4, name: "글로벌커뮤니케이션1", credit: 2, category: "GE_REQUIRED", grade: "B+", year: 2026, semester: 1, retake: false },
+      { id: 5, name: "세계시민교육과인권", credit: 3, category: "GE_ELECTIVE", grade: "A", year: 2026, semester: 1, retake: false },
+    ];
+  }
+  /* ===== /TEMP ===== */
   const profileId = getProfileId();
   if (!profileId) return [];
   const data = await request(`/api/v1/profiles/${profileId}/courses`);
