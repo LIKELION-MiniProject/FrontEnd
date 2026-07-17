@@ -31,7 +31,7 @@
 .home-title {
   margin: 0;
   font-size: 30px;
-  font-weight: 580;
+  font-weight: 650;
   line-height: 180%;
   color: #163574;
 }
@@ -55,7 +55,6 @@
   background: #ffffff;
   border-radius: 20px;
   box-shadow: 0 10px 30px rgba(34, 48, 122, 0.13);
-  border: 2px solid #d5deef;
   overflow: hidden;
   /* 절취선 x 위치: 우측 패널 너비 + 패딩 */
   --notch-right: 392px;
@@ -113,19 +112,19 @@
 /* 절취선 노치 (배경색 원으로 티켓 파임 표현) */
 .home-notch {
   position: absolute;
-  right: calc(var(--notch-right) - 19px);
-  width: 38px;
-  height: 38px;
+  right: calc(var(--notch-right) - 29px);
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
-  background: var(--color-bg-page, #f5f7fb);
+  background: var(--color-bg-page, #e6eaf2);
 }
 
 .home-notch--top {
-  top: -19px;
+  top: -30px;
 }
 
 .home-notch--bottom {
-  bottom: -19px;
+  bottom: -30px;
 }
 
 /* ---------- 카드 본문 3분할 ---------- */
@@ -155,7 +154,7 @@
 
 /* 도넛 */
 .home-donut {
-  margin-top: 30px;
+  margin-top: 10px;
   position: relative;
   width: 160px;
   height: 148px;
@@ -634,6 +633,100 @@
 
 .home-ai-button:hover {
   filter: brightness(1.06);
+}
+
+/* ================= 빈(성적 미입력)/오류 상태 ================= */
+/* 티켓 배너(밴드+노치)는 재사용하고 본문만 히어로로 교체 */
+.home-passport-hero {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 44px 44px;
+  min-height: 320px;
+}
+
+.home-hero-illust {
+  height: 190px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.home-hero-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-hero-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: #1c2540;
+}
+
+.home-hero-desc {
+  margin: 14px 0 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--home-text-sub);
+}
+
+.home-hero-button {
+  margin-top: 26px;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  min-width: 236px;
+  padding: 14px 20px 14px 22px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #5c88e8 0%, #3f6fdd 100%);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.home-hero-button:hover {
+  filter: brightness(1.06);
+}
+
+/* 하단 카드 — 빈/오류 공용 본문 */
+.home-card--empty {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-card-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.home-card-empty-icon {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.home-card-empty-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #9aa6bd;
+}
+
+/* AI 카드 — 빈 상태 일러스트 */
+.home-ai-illust {
+  width: 116px;
+  height: auto;
+  margin: 6px 0 20px;
 }
 
 /* ================= 반응형 ================= */

@@ -16,19 +16,19 @@ import { buildGraduationProgress, loadLocal } from "../utils/graduationProgress"
  */
 const USE_MOCK = false; // 오프라인 목업으로 되돌리려면 true
 
-const TOTAL_SEMESTER_STEPS = 8; // 1-1 ~ 4-2
+const TOTAL_YEAR_STOPS = 4; // 1·2·3·4학년 (비행기가 설 수 있는 칸)
 
+/* 여정 트랙: 학년(grade) 기준으로 from=현재 학년 → to=졸업.
+   1학년이 FROM(왼쪽 끝), 4학년이 졸업쪽(오른쪽 끝) 칸에 온다. */
 function buildJourney(profile) {
-  const gradeYear = parseInt(profile?.gradeYear, 10); // "2학년" → 2
-  const semester = parseInt(profile?.semesterCount, 10); // "1학기" → 1
-  const valid =
-    gradeYear >= 1 && gradeYear <= 4 && (semester === 1 || semester === 2);
+  const grade = parseInt(profile?.grade, 10); // 백엔드 프로필: 1~4
+  const valid = grade >= 1 && grade <= 4;
 
   return {
-    from: valid ? `${profile.gradeYear} ${profile.semesterCount}` : null,
+    from: valid ? `${grade}학년` : null,
     to: "졸업",
-    totalSteps: TOTAL_SEMESTER_STEPS,
-    currentStep: valid ? (gradeYear - 1) * 2 + semester : 0,
+    totalStops: TOTAL_YEAR_STOPS,
+    currentStop: valid ? grade : 0, // 1학년=1 … 4학년=4, 미상=0
   };
 }
 
@@ -72,7 +72,7 @@ function mapCategory(c) {
   };
 }
 
-function mapDashboardToHome(dash) {
+function mapDashboardToHome(dash, profile) {
   const session = getSession();
   const categories = Array.isArray(dash?.categories) ? dash.categories : [];
 
@@ -89,7 +89,7 @@ function mapDashboardToHome(dash) {
   return {
     user: { name: session?.id ?? "학생" },
     progress: { overallPercent: dash?.overallProgress ?? 0 },
-    journey: buildJourney(loadLocal("passport_profile", null)),
+    journey: buildJourney(profile), // 실서버 프로필의 grade로 현재 학년 표시
     requirements,
     hasGradeData,
     remainingGoals,
@@ -150,6 +150,11 @@ export async function getHomeSummary() {
     return emptySummary(); // 로그인/프로필 전
   }
 
-  const dash = await request(`/api/v1/profiles/${profileId}/dashboard`);
-  return mapDashboardToHome(dash);
+  /* 대시보드 + 프로필(학년 정보)을 함께 가져온다.
+     프로필의 grade가 여정 트랙의 현재 학년(비행기 위치)을 결정한다. */
+  const [dash, profile] = await Promise.all([
+    request(`/api/v1/profiles/${profileId}/dashboard`),
+    request(`/api/v1/profiles/${profileId}`).catch(() => null),
+  ]);
+  return mapDashboardToHome(dash, profile);
 }

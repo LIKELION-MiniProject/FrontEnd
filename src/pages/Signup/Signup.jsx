@@ -102,15 +102,17 @@ function Signup() {
           <h1>회원가입</h1>
         </div>
 
-        <form className="signup-card" onSubmit={handleSubmit} noValidate>
+        <form className="signup-card" onSubmit={handleSubmit} noValidate autoComplete="off">
           {/* 이름 */}
           <div className="signup-field">
             <label className="signup-label">이름 <em>*</em></label>
             <input
               type="text"
+              name="signup-name"
               placeholder="이름을 입력해주세요"
               value={form.name}
               onChange={(e) => set("name", e.target.value)}
+              autoComplete="off"
             />
             {errors.name && <p className="signup-error">{errors.name}</p>}
           </div>
@@ -175,9 +177,11 @@ function Signup() {
             <label className="signup-label">이메일 <em>*</em></label>
             <input
               type="email"
+              name="signup-email"
               placeholder="학교 이메일을 입력해주세요"
               value={form.email}
               onChange={(e) => set("email", e.target.value)}
+              autoComplete="off"
             />
             {errors.email && <p className="signup-error">{errors.email}</p>}
           </div>
@@ -187,9 +191,11 @@ function Signup() {
             <label className="signup-label">비밀번호 <em>*</em></label>
             <input
               type="password"
+              name="signup-password"
               placeholder="비밀번호를 입력해주세요"
               value={form.password}
               onChange={(e) => set("password", e.target.value)}
+              autoComplete="new-password"
             />
             {errors.password && <p className="signup-error">{errors.password}</p>}
           </div>

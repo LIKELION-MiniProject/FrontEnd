@@ -3,6 +3,7 @@ import { useDashboard } from "../../hooks/useDashboard";
 import { useGpaTrend } from "../../hooks/useGpaTrend";
 import { mapDashboardGpaTrend } from "../../utils/gpaTrend";
 import GpaTrendChart from "../../components/charts/GpaTrendChart";
+import StatusOverlay from "../../components/common/StatusOverlay";
 import "./Diagnosis.css";
 
 /* ────────────────────────────────────────────────────────────
@@ -36,6 +37,20 @@ function Diagnosis() {
   const navigate = useNavigate();
   const { data, loading } = useDashboard();
   const { data: gpaData } = useGpaTrend();
+
+  /* 로딩 → 전체 화면 오버레이 모달 */
+  if (loading) {
+    return (
+      <div className="dg">
+        <h1 className="dg-title">성적 진단 결과</h1>
+        <StatusOverlay
+          variant="loading"
+          title="성적을 진단하고 있어요"
+          sub="조금만 기다려주세요"
+        />
+      </div>
+    );
+  }
 
   const gpaTrend = mapDashboardGpaTrend(data?.gpaTrend);
   const persona = data?.persona ?? null;
@@ -170,8 +185,6 @@ function Diagnosis() {
           </section>
         </div>
       </div>
-
-      {loading && <div className="dg-status">불러오는 중...</div>}
     </div>
   );
 }

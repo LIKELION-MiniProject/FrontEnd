@@ -1,0 +1,82 @@
+/* ================= 상태 오버레이 (로딩/오류 모달) ================= */
+.status-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(23, 31, 51, 0.45);
+}
+
+.status-card {
+  width: 256px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+  padding: 34px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* 로딩 스피너 */
+.status-spinner {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  border: 3px solid #e3e9f6;
+  border-top-color: #3f6fdd;
+  animation: status-spin 0.8s linear infinite;
+}
+
+@keyframes status-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 오류 아이콘 */
+.status-icon {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 14px;
+  color: #3f6fdd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1c2540;
+}
+
+.status-sub {
+  margin: 6px 0 0;
+  font-size: 11px;
+  color: #9aa6bd;
+}
+
+.status-btn {
+  margin-top: 18px;
+  min-width: 76px;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #5c88e8 0%, #3f6fdd 100%);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.status-btn:hover {
+  filter: brightness(1.06);
+}

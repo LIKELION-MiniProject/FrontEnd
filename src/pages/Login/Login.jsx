@@ -50,14 +50,16 @@ function Login() {
           <h1>로그인</h1>
         </div>
 
-        <form className="login-card" onSubmit={handleSubmit}>
+        <form className="login-card" onSubmit={handleSubmit} autoComplete="off">
           <label className="login-field">
             <span className="field-label">아이디</span>
             <input
               type="text"
+              name="login-userid"
               placeholder="아이디를 입력해주세요"
               value={userId}
               onChange={(e) => setUserId(e.target.value)}
+              autoComplete="off"
             />
           </label>
 
@@ -65,9 +67,11 @@ function Login() {
             <span className="field-label">비밀번호</span>
             <input
               type="password"
+              name="login-password"
               placeholder="비밀번호를 입력해주세요"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              autoComplete="new-password"
             />
           </label>
 
