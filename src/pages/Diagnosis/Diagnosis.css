@@ -15,8 +15,9 @@
 .dg-title {
   margin: 0;
   font-size: 30px;
-  font-weight: 800;
-  color: var(--dg-navy);
+  font-weight: 580;
+  line-height: 180%;
+  color: #163574;
 }
 
 .dg-status {
@@ -178,6 +179,47 @@
 
 .dg-strength-score {
   font-size: 14px;
+  font-weight: 700;
+  color: var(--dg-blue);
+  text-align: right;
+}
+
+/* 이수구분별 이수 현황 (전공기초 포함 6종) */
+.dg-cat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dg-cat-row {
+  display: grid;
+  grid-template-columns: 64px 1fr 56px;
+  align-items: center;
+  gap: 12px;
+}
+
+.dg-cat-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1c2540;
+}
+
+.dg-cat-track {
+  height: 10px;
+  border-radius: 6px;
+  background: #eef1f7;
+  overflow: hidden;
+}
+
+.dg-cat-fill {
+  height: 100%;
+  border-radius: 6px;
+  background: var(--dg-blue);
+  transition: width 0.5s ease;
+}
+
+.dg-cat-figure {
+  font-size: 13px;
   font-weight: 700;
   color: var(--dg-blue);
   text-align: right;

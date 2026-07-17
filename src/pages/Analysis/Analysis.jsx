@@ -1,18 +1,15 @@
-import { useMemo, useState } from "react";
-import { useAnalysisData } from "../../hooks/useAnalysisData";
-import { REASON_TYPES, DEFAULT_DIRECTION_ID } from "../../constants/analysis";
+import { useEffect, useMemo, useState } from "react";
+import { getRecommendations, runRecommendations } from "../../api/recommendations";
+import { REASON_TYPES } from "../../constants/analysis";
+import StatusOverlay from "../../components/common/StatusOverlay";
 import "./Analysis.css";
 
 /* ────────────────────────────────────────────────────────────
- * AI 과목 추천 (A안)
- *  - 정상(live) / 기본추천(fallback) 소스 토글
- *      · 정상    : 백엔드가 Gemini로 실제 분석한 결과
- *      · 기본추천: 네트워크 없이 규칙 코드만으로 만든 결과(AI 실패 시 자동 전환)
- *  - 기본 보기 / 분석 비교하기 모드 토글
- *      · 분석 비교하기(5개 세트 중 2개 비교)는 아직 미구현 → 준비 중 안내
- *  - 5개 방향성 세트를 탭으로 열람 (데이터는 백엔드 연동 자리)
- *
- * 그래픽(번호 배지·이유 아이콘)은 디자인 시안에 맞춰 렌더한다.
+ * AI 과목 추천 (실 API)
+ *  - 화면 진입: GET /recommendations (캐시 즉시)
+ *  - "AI 분석" 버튼: POST /recommendations (수강 변동 시 Gemini 재분석 · 수 초 → 로딩 표시)
+ *  - 5개 방향성 세트를 탭으로 열람, thin/caution 처리
+ *  - source==="fallback"일 때만 "기본 추천" 배지
  * ──────────────────────────────────────────────────────────── */
 
 /* 이유 아이콘 (mint 체크 / blue 문서 / gold 학사모) */
@@ -70,27 +67,10 @@ function RecoCard({ rec, index }) {
   );
 }
 
-function StatCard({ stat }) {
-  return (
-    <div className="an-stat">
-      <span className="an-stat-icon-slot" aria-hidden="true" />
-      <div className="an-stat-body">
-        <p className="an-stat-label">{stat.label}</p>
-        <strong className="an-stat-value">{stat.value}</strong>
-        <span className="an-stat-caption">{stat.caption}</span>
-      </div>
-    </div>
-  );
-}
-
 /* 선택한 방향성 세트 본문 (설명 / 주의 / 과목 적음 안내 / 카드) */
 function DirectionBody({ dir }) {
   if (!dir) {
-    return (
-      <div className="an-empty">
-        추천 결과가 아직 없어요. AI 분석이 완료되면 표시돼요.
-      </div>
-    );
+    return <div className="an-empty">추천 결과가 아직 없어요.</div>;
   }
   return (
     <section className="an-rec-list">
@@ -112,93 +92,137 @@ function DirectionBody({ dir }) {
   );
 }
 
+/* generatedAt(ISO) → "2026.07.15 10:23" */
+function formatGeneratedAt(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return null;
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
 function Analysis() {
-  const { data, loading, error } = useAnalysisData();
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [reanalyzing, setReanalyzing] = useState(false);
 
-  const [src, setSrc] = useState("live"); // "live"(정상) | "fallback"(기본추천)
-  const [mode, setMode] = useState("base"); // "base"(기본 보기) | "compare"(분석 비교)
-  const [activeDir, setActiveDir] = useState(DEFAULT_DIRECTION_ID);
+  const [mode, setMode] = useState("base"); // "base" | "compare"(준비 중)
+  const [activeDir, setActiveDir] = useState(null);
 
-  const isFallback = src === "fallback";
-  const dirs = useMemo(() => data?.directions?.[src] ?? [], [data, src]);
+  /* 화면 진입 → GET(캐시) */
+  useEffect(() => {
+    let alive = true;
+    getRecommendations()
+      .then((res) => {
+        if (!alive) return;
+        setData(res);
+        setActiveDir(res?.defaultDirectionId ?? res?.directions?.[0]?.directionId ?? null);
+      })
+      .catch((err) => alive && setError(err))
+      .finally(() => alive && setLoading(false));
+    return () => {
+      alive = false;
+    };
+  }, []);
 
+  /* "AI 분석" 버튼 → POST(재분석) */
+  const handleReanalyze = async () => {
+    setReanalyzing(true);
+    setError(null);
+    try {
+      const res = await runRecommendations();
+      setData(res);
+      setActiveDir(res?.defaultDirectionId ?? activeDir);
+    } catch (err) {
+      setError(err);
+    } finally {
+      setReanalyzing(false);
+    }
+  };
+
+  const dirs = useMemo(() => data?.directions ?? [], [data]);
   const activeDirObj = useMemo(
     () => dirs.find((d) => d.directionId === activeDir) ?? dirs[0] ?? null,
     [dirs, activeDir]
   );
+
+  const isFallback = data?.source === "fallback";
+  const generatedAt = data?.generatedAt ? formatGeneratedAt(data.generatedAt) : null;
 
   return (
     <div className="analysis">
       {/* 타이틀 + 분석 상태 배지 */}
       <div className="an-topbar">
         <h1 className="an-title">AI 분석</h1>
-        {data?.meta && (
+        {data && (
           <div className={`an-badge ${isFallback ? "an-badge--fallback" : ""}`}>
             <span className="an-badge-dot" aria-hidden="true" />
             <div>
               <strong>{isFallback ? "기본 추천" : "AI 분석 완료"}</strong>
-              <span>{data.meta.completedAt} 기준</span>
+              {generatedAt && <span>{generatedAt} 기준</span>}
             </div>
           </div>
         )}
       </div>
 
-      {loading && <div className="an-status">AI 분석 결과를 불러오는 중...</div>}
+      {/* AI 분석 실행/불러오는 중 → 전체 화면 로딩 오버레이 */}
+      {(loading || reanalyzing) && (
+        <StatusOverlay
+          variant="loading"
+          title="AI로 분석하고 있어요"
+          sub="조금만 기다려주세요"
+        />
+      )}
 
-      {!loading && (error || !data) && (
+      {/* 오류 → 전체 화면 오류 모달 (확인 시 닫힘) */}
+      {error && (
+        <StatusOverlay
+          variant="error"
+          title="문제가 발생했어요"
+          sub="잠시 후 다시 시도해주세요"
+          onConfirm={() => setError(null)}
+        />
+      )}
+
+      {!loading && !error && !data && (
         <div className="an-status">
-          아직 AI 분석 결과가 없어요. 분석이 완료되면 추천 결과가 여기에 표시돼요.
+          아직 AI 분석 결과가 없어요. "AI 분석" 버튼으로 분석을 실행해보세요.
         </div>
       )}
 
       {!loading && data && (
         <>
-          {/* 상태(정상/기본추천) 토글 */}
-          <div className="an-seg an-seg--sm">
-            <button
-              type="button"
-              className={src === "live" ? "on" : ""}
-              onClick={() => setSrc("live")}
-            >
-              정상
-            </button>
-            <button
-              type="button"
-              className={src === "fallback" ? "on" : ""}
-              onClick={() => setSrc("fallback")}
-            >
-              기본 추천
-            </button>
-          </div>
+          {/* 컨트롤: 보기 모드 토글 + AI 분석(재분석) 버튼 */}
+          <div className="an-controls">
+            <div className="an-seg an-seg--mode">
+              <button
+                type="button"
+                className={mode === "base" ? "on" : ""}
+                onClick={() => setMode("base")}
+              >
+                기본 보기
+              </button>
+              <button
+                type="button"
+                className={mode === "compare" ? "on" : ""}
+                onClick={() => setMode("compare")}
+              >
+                분석 비교하기
+              </button>
+            </div>
 
-          {/* 보기 모드(기본 보기/분석 비교) 토글 */}
-          <div className="an-seg an-seg--mode">
             <button
               type="button"
-              className={mode === "base" ? "on" : ""}
-              onClick={() => setMode("base")}
+              className="an-reanalyze"
+              onClick={handleReanalyze}
+              disabled={reanalyzing}
             >
-              기본 보기
-            </button>
-            <button
-              type="button"
-              className={mode === "compare" ? "on" : ""}
-              onClick={() => setMode("compare")}
-            >
-              분석 비교하기
+              {reanalyzing ? "AI 분석 중..." : "AI 분석"}
             </button>
           </div>
 
           {mode === "base" ? (
             <>
-              {data.stats?.length > 0 && (
-                <section className="an-stats">
-                  {data.stats.map((s) => (
-                    <StatCard key={s.key} stat={s} />
-                  ))}
-                </section>
-              )}
-
               {/* 5개 방향성 세트 탭 */}
               <div className="an-tabs" role="tablist" aria-label="추천 방향성">
                 {dirs.map((d) => (
@@ -218,7 +242,7 @@ function Analysis() {
               <DirectionBody dir={activeDirObj} />
             </>
           ) : (
-            /* 분석 비교하기 — 5개 세트 중 2개 비교 (백엔드 미구현 → 준비 중) */
+            /* 분석 비교하기 — 5개 세트 중 2개 비교 (미구현 → 준비 중) */
             <div className="an-empty an-empty--compare">
               분석 비교 기능은 준비 중이에요. 5개 추천 세트 중 두 가지를 골라 비교할 수 있게 됩니다.
             </div>

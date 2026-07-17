@@ -84,3 +84,29 @@ export function buildGpaTrend(semesters) {
 export function buildGpaTrendFromLocal() {
   return buildGpaTrend(loadLocal("passport_semesters", []));
 }
+
+/**
+ * 대시보드 응답의 gpaTrend[]를 그래프 포인트로 변환한다.
+ * 입력: [{ year, semester, gpa, earnedCredit, predicted }]
+ * - label: 가장 이른 연도를 1학년으로 두고 "학년-학기" (예: "1-1")
+ * - predicted: true면 그래프에서 점선/예측 표시
+ */
+export function mapDashboardGpaTrend(gpaTrend) {
+  const list = (Array.isArray(gpaTrend) ? gpaTrend : []).filter(
+    (p) => typeof p?.gpa === "number"
+  );
+  if (list.length === 0) return { points: [], scale: 4.5, hasData: false };
+
+  const sorted = [...list].sort((a, b) =>
+    a.year !== b.year ? a.year - b.year : a.semester - b.semester
+  );
+  const baseYear = sorted[0].year;
+
+  const points = sorted.map((p) => ({
+    label: `${p.year - baseYear + 1}-${p.semester}`,
+    gpa: Number(p.gpa.toFixed(2)),
+    predicted: Boolean(p.predicted),
+  }));
+
+  return { points, scale: 4.5, hasData: true };
+}

@@ -11,7 +11,7 @@
 
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 18px;
   color: var(--home-text);
 }
 
@@ -30,9 +30,10 @@
 
 .home-title {
   margin: 0;
-  font-size: 26px;
-  font-weight: 700;
-  color: #1c2540;
+  font-size: 30px;
+  font-weight: 650;
+  line-height: 150%;
+  color: #163574;
 }
 
 .home-bell {
@@ -53,10 +54,10 @@
   position: relative;
   background: #ffffff;
   border-radius: 20px;
-  box-shadow: 0 6px 24px rgba(34, 48, 122, 0.08);
+  box-shadow: 0 10px 30px rgba(34, 48, 122, 0.13);
   overflow: hidden;
   /* 절취선 x 위치: 우측 패널 너비 + 패딩 */
-  --notch-right: 372px;
+  --notch-right: 392px;
   /* 상단 파란 밴드 높이 (절취선 색 전환 지점) */
   --band-height: 67px;
 }
@@ -111,36 +112,34 @@
 /* 절취선 노치 (배경색 원으로 티켓 파임 표현) */
 .home-notch {
   position: absolute;
-  right: calc(var(--notch-right) - 14px);
-  width: 28px;
-  height: 28px;
+  right: calc(var(--notch-right) - 29px);
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
-  background: var(--color-bg-page, #f5f7fb);
+  background: var(--color-bg-page, #e6eaf2);
 }
 
 .home-notch--top {
-  top: -14px;
+  top: -30px;
 }
 
 .home-notch--bottom {
-  bottom: -14px;
+  bottom: -30px;
 }
 
 /* ---------- 카드 본문 3분할 ---------- */
 .home-passport-body {
   display: flex;
   align-items: stretch;
-  padding: 32px 0;
+  padding: 22px 0;
 }
 
 .home-passport-summary {
-  flex: 0 0 auto;
-  margin: -32px 0; /* body 패딩 무시하고 절취선을 위아래 끝까지 */
-  padding: 40px 40px 40px 36px;
-  border-right: 2px dashed #d7ddea; /* 진행 현황 옆 절취선 */
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
+  flex: 0 0 320px;
+  margin: -22px 0; /* body 패딩 무시하고 절취선을 위아래 끝까지 */
+  border-right: 1.5px solid #e6eaf2; /* 진행 현황 옆 구분선(절취선 아님) */
+
+  gap: 16px;
 }
 
 .home-passport-heading {
@@ -149,13 +148,16 @@
   font-weight: 700;
   line-height: 1.45;
   color: var(--home-navy);
+  margin-left: 30px;
+  margin-top: 20px;
 }
 
 /* 도넛 */
 .home-donut {
+  margin-top: 10px;
   position: relative;
-  width: 180px;
-  height: 180px;
+  width: 300px;
+  height: 148px;
   align-self: center;
 }
 
@@ -201,13 +203,13 @@
 /* ---------- 스탬프 그리드 ---------- */
 .home-stamps {
   flex: 1;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(96px, 1fr));
-  justify-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-content: center;
-  row-gap: 30px;
-  column-gap: 8px;
-  padding: 0 24px;
+  row-gap: 22px;
+  column-gap: 26px;
+  padding: 0 16px;
   min-width: 0;
 }
 
@@ -215,14 +217,15 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 92px;
   gap: 3px;
   text-align: center;
   color: #b3bac7; /* 스탬프 잉크 기본색 */
 }
 
 .home-stamp-img {
-  width: 84px;
-  height: 84px;
+  width: 76px;
+  height: 76px;
   object-fit: contain;
   display: block;
   /* 기본은 흑백 — 요건 충족/초과 시에만 컬러로 전환 */
@@ -283,7 +286,7 @@
 
 /* ---------- 우측 목표 패널 ---------- */
 .home-passport-side {
-  flex: 0 0 340px;
+  flex: 0 0 360px;
   padding: 0 28px 0 32px; /* 세로 절취선은 .home-perforation이 담당 */
   display: flex;
   flex-direction: column;
@@ -294,6 +297,8 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  margin-top: 10px;
+  margin-right: 50px;
   padding: 2px 4px 6px;
 }
 
@@ -360,7 +365,9 @@
 .home-goal-card {
   border: 1px solid var(--home-border);
   border-radius: 14px;
-  padding: 16px 18px;
+  padding: 40px 18px;
+  margin-top: 10px;
+  margin-right: 40px;
   background: #ffffff;
 }
 
@@ -466,8 +473,8 @@
   background: #ffffff;
   border-radius: 18px;
   box-shadow: 0 4px 18px rgba(34, 48, 122, 0.06);
-  padding: 26px 28px;
-  min-height: 240px;
+  padding: 22px 26px;
+  min-height: 190px;
   box-sizing: border-box;
 }
 
@@ -628,10 +635,104 @@
   filter: brightness(1.06);
 }
 
+/* ================= 빈(성적 미입력)/오류 상태 ================= */
+/* 티켓 배너(밴드+노치)는 재사용하고 본문만 히어로로 교체 */
+.home-passport-hero {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 44px 44px;
+  min-height: 320px;
+}
+
+.home-hero-illust {
+  height: 190px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.home-hero-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-hero-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: #163574;
+}
+
+.home-hero-desc {
+  margin: 14px 0 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--home-text-sub);
+}
+
+.home-hero-button {
+  margin-top: 26px;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  min-width: 236px;
+  padding: 14px 20px 14px 22px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #5c88e8 0%, #3f6fdd 100%);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.home-hero-button:hover {
+  filter: brightness(1.06);
+}
+
+/* 하단 카드 — 빈/오류 공용 본문 */
+.home-card--empty {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-card-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.home-card-empty-icon {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.home-card-empty-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #9aa6bd;
+}
+
+/* AI 카드 — 빈 상태 일러스트 */
+.home-ai-illust {
+  width: 116px;
+  height: auto;
+  margin: 6px 0 20px;
+}
+
 /* ================= 반응형 ================= */
-@media (max-width: 1400px) {
+@media (max-width: 1000px) {
   .home-stamps {
-    grid-template-columns: repeat(3, minmax(96px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 

@@ -8,6 +8,10 @@ import GeneralStamp from "../../assets/stamps/GeneralStamp.png";
 import MajorStamp from "../../assets/stamps/MajorStamp.png";
 import RequiredStamp from "../../assets/stamps/RequiredStamp.png";
 import ThesisStamp from "../../assets/stamps/ThesisStamp.png";
+import NullFillFileIcon from "../../assets/icons/NullFillFileIcon.png";
+import GradeNullIcon from "../../assets/icons/GradeNullIcon.png";
+import GoToAiIcon from "../../assets/icons/GoToAiIcon.png";
+import LoadErrorIcon from "../../assets/icons/LoadErrorIcon.png";
 
 /* 요건 key → 스탬프 이미지 */
 const STAMP_IMAGES = {
@@ -87,11 +91,12 @@ function ProgressDonut({ percent }) {
   );
 }
 
-/* ---------------- 재학 여정 (1-1 ~ 4-2, 8등분) ---------------- */
+/* ---------------- 재학 여정 (학년 4칸: 1학년 FROM ~ 4학년 졸업) ---------------- */
 function JourneyTrack({ journey }) {
-  const { from, to, totalSteps, currentStep } = journey;
-  /* 비행기 위치: 현재 학기 / 전체 8학기 */
-  const ratio = totalSteps > 0 ? Math.min(1, Math.max(0, currentStep / totalSteps)) : 0;
+  const { from, to, totalStops, currentStop } = journey;
+  const segments = Math.max(1, totalStops - 1); // 4칸 → 사이 구간 3개
+  /* 비행기 위치: 1학년=0%(FROM), 4학년=100%(졸업쪽) */
+  const ratio = Math.min(1, Math.max(0, (currentStop - 1) / segments));
 
   return (
     <div className="home-journey">
@@ -102,19 +107,21 @@ function JourneyTrack({ journey }) {
 
       <div className="home-journey-track" aria-hidden="true">
         <span className="journey-line" />
-        {/* 학기 등분 눈금 (8등분 → 내부 7개) */}
-        {Array.from({ length: totalSteps - 1 }, (_, i) => (
+        {/* 학년 칸 눈금 (4칸 → 0%·33%·66%·100% 에 점) */}
+        {Array.from({ length: totalStops }, (_, i) => (
           <span
             key={i}
             className="journey-tick"
-            style={{ left: `${((i + 1) / totalSteps) * 100}%` }}
+            style={{ left: `${(i / segments) * 100}%` }}
           />
         ))}
-        <span className="journey-plane" style={{ left: `${ratio * 100}%` }}>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-            <path d="M21.5 15.5v-2l-8-2.5v-5c0-.8-.7-1.5-1.5-1.5s-1.5.7-1.5 1.5v5l-8 2.5v2l8-1.5v4.5l-2 1.5V22l3.5-1 3.5 1v-1.5l-2-1.5V14l8 1.5z" />
-          </svg>
-        </span>
+        {currentStop >= 1 && (
+          <span className="journey-plane" style={{ left: `${ratio * 100}%` }}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path d="M21.5 15.5v-2l-8-2.5v-5c0-.8-.7-1.5-1.5-1.5s-1.5.7-1.5 1.5v5l-8 2.5v2l8-1.5v4.5l-2 1.5V22l3.5-1 3.5 1v-1.5l-2-1.5V14l8 1.5z" />
+            </svg>
+          </span>
+        )}
       </div>
 
       <div className="home-journey-point home-journey-point--to">
@@ -163,6 +170,148 @@ function AiPlaceholder({ message }) {
   );
 }
 
+/* ---------------- 공용 조각 ---------------- */
+/* 버튼용 오른쪽 화살표(›) */
+function ChevronRight() {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M9 18l6-6-6-6" />
+    </svg>
+  );
+}
+
+/* 티켓 상단 밴드 (정상/빈/오류 화면 공용 재사용) */
+function PassportBand() {
+  return (
+    <div className="home-passport-band">
+      <span className="band-logo">Pass Port</span>
+      <span className="band-divider" />
+      <span className="band-tagline">YOUR JOURNEY TO GRADUATION</span>
+    </div>
+  );
+}
+
+/* 상단 홈 타이틀 바 (공용) */
+function HomeTopbar() {
+  return (
+    <div className="home-topbar">
+      <h1 className="home-title">홈</h1>
+      <button type="button" className="home-bell" aria-label="알림">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8" />
+          <path d="M13.7 20a2 2 0 01-3.4 0" />
+        </svg>
+      </button>
+    </div>
+  );
+}
+
+/* 하단 카드 빈/오류 공용 본문 (파일 아이콘 + 안내문) */
+function EmptyCardBody({ lines }) {
+  return (
+    <div className="home-card-empty">
+      <img src={NullFillFileIcon} alt="" className="home-card-empty-icon" />
+      <p className="home-card-empty-text">
+        {lines[0]}
+        <br />
+        {lines[1]}
+      </p>
+    </div>
+  );
+}
+
+/* ---------------- 홈 상태 화면: 빈(성적 미입력) / 오류(문제 발생) ----------------
+   티켓 배너(밴드+노치)를 재사용하고 본문만 히어로로 교체한다. */
+function HomeStateScreen({ variant, navigate }) {
+  const isError = variant === "error";
+
+  const hero = isError
+    ? {
+        illust: LoadErrorIcon,
+        title: "불러오지 못했어요",
+        lines: ["요약 데이터를 불러오는 중 문제가 발생했어요", "잠시 후 다시 시도해주세요"],
+      }
+    : {
+        illust: GradeNullIcon,
+        title: "먼저 수강 이력을 입력해주세요",
+        lines: ["정확한 분석과 맞춤 추천을 받기 위해", "수강 이력 입력이 필요해요"],
+      };
+
+  const cardLines = isError
+    ? ["데이터를 불러오는 중 문제가 발생했어요.", "잠시 후 다시 시도해주세요"]
+    : ["데이터가 없어요.", "먼저 수강 이력을 입력해주세요."];
+
+  return (
+    <div className="home">
+      <HomeTopbar />
+
+      {/* 티켓 배너 재사용 (밴드 + 노치) + 히어로 본문 (세로 절취선은 미표시) */}
+      <section className="home-passport home-passport--hero">
+        <PassportBand />
+
+        <div className="home-passport-hero">
+          <img src={hero.illust} alt="" className="home-hero-illust" />
+          <div className="home-hero-text">
+            <h2 className="home-hero-title">{hero.title}</h2>
+            <p className="home-hero-desc">
+              {hero.lines[0]}
+              <br />
+              {hero.lines[1]}
+            </p>
+            {!isError && (
+              <button
+                type="button"
+                className="home-hero-button"
+                onClick={() => navigate("/grade")}
+              >
+                수강 내역을 입력해주세요
+                <ChevronRight />
+              </button>
+            )}
+          </div>
+        </div>
+
+        <span className="home-notch home-notch--top" aria-hidden="true" />
+        <span className="home-notch home-notch--bottom" aria-hidden="true" />
+      </section>
+
+      {/* 하단 3카드 */}
+      <section className="home-bottom">
+        <div className="home-card home-card--empty">
+          <p className="home-card-label">종합 진단</p>
+          <EmptyCardBody lines={cardLines} />
+        </div>
+
+        <div className="home-card home-card--empty">
+          <p className="home-card-label">추천 학습 전략</p>
+          <EmptyCardBody lines={cardLines} />
+        </div>
+
+        <div className="home-card home-card--ai">
+          <h3 className="home-card-title home-card-title--center">
+            AI 분석으로 더 자세히 알아보세요
+          </h3>
+          {isError ? (
+            <EmptyCardBody lines={cardLines} />
+          ) : (
+            <>
+              <img src={GoToAiIcon} alt="" className="home-ai-illust" />
+              <button
+                type="button"
+                className="home-ai-button"
+                onClick={() => navigate("/analysis")}
+              >
+                AI 분석 보러가기
+                <ChevronRight />
+              </button>
+            </>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
+
 /* ---------------- 홈 페이지 ---------------- */
 function Home() {
   const navigate = useNavigate();
@@ -171,8 +320,9 @@ function Home() {
   if (loading) {
     return <div className="home-status">불러오는 중...</div>;
   }
+  /* 데이터 로드 실패 → 오류(문제 발생) 화면 */
   if (error || !data) {
-    return <div className="home-status">데이터를 불러오지 못했어요. 잠시 후 다시 시도해주세요.</div>;
+    return <HomeStateScreen variant="error" navigate={navigate} />;
   }
 
   const {
@@ -182,31 +332,24 @@ function Home() {
     requirements,
     hasGradeData,
     remainingGoals,
-    semesterGoals,
+
     diagnosis,
     strategies,
   } = data;
 
+  /* 성적(수강 이력) 미입력 → 빈 상태 화면 */
+  if (!hasGradeData) {
+    return <HomeStateScreen variant="empty" navigate={navigate} />;
+  }
+
   return (
     <div className="home">
       {/* 상단 타이틀 */}
-      <div className="home-topbar">
-        <h1 className="home-title">홈</h1>
-        <button type="button" className="home-bell" aria-label="알림">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8" />
-            <path d="M13.7 20a2 2 0 01-3.4 0" />
-          </svg>
-        </button>
-      </div>
+      <HomeTopbar />
 
       {/* ===== 여권(티켓) 카드 ===== */}
       <section className="home-passport">
-        <div className="home-passport-band">
-          <span className="band-logo">Pass Port</span>
-          <span className="band-divider" />
-          <span className="band-tagline">YOUR JOURNEY TO GRADUATION</span>
-        </div>
+        <PassportBand />
 
         <div className="home-passport-body">
           {/* 좌: 진행 현황 요약 */}
@@ -216,17 +359,6 @@ function Home() {
               <br />
               졸업 진행 현황
             </h2>
-            {!hasGradeData && (
-              <button
-                type="button"
-                className="home-data-notice"
-                onClick={() => navigate("/grade")}
-              >
-                성적 페이지에서 졸업 요건과 성적을 입력하면
-                <br />
-                진행 현황이 채워져요 <span>›</span>
-              </button>
-            )}
             <ProgressDonut percent={progress.overallPercent} />
           </div>
 
@@ -241,8 +373,9 @@ function Home() {
           <aside className="home-passport-side">
             <JourneyTrack journey={journey} />
             <GoalCard title="남은 목표" goals={remainingGoals} />
-            <GoalCard title="이번 학기 우선 목표" goals={semesterGoals} />
+            
           </aside>
+
         </div>
 
         {/* 티켓 절취선 (밴드 포함 티켓 전체 높이) + 노치 */}

@@ -1,5 +1,12 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import {
+  getRequirements,
+  saveRequirements,
+  CREDIT_KEY_TO_SERVER,
+  EXAM_LABEL_TO_CODE,
+  EXAM_CODE_TO_LABEL,
+} from "../../api/requirements";
 import "./Graduation.css";
 import CPR from "../../assets/icons/CPR.png";
 import Forign from "../../assets/icons/Forign.png";
@@ -107,11 +114,97 @@ const onlyDigits = (value) => value.replace(/\D/g, "");
 /* 빈 문자열은 0으로 반환 */
 const toNumber = (value) => Number(value || 0);
 
+/* 백엔드 credits(계약 키) → FE 폼 credits(FE 키) */
+function creditsFromServer(beCredits = {}) {
+  const out = { ...EMPTY_FORM.credits };
+  for (const feKey of Object.keys(EMPTY_FORM.credits)) {
+    const beKey = CREDIT_KEY_TO_SERVER[feKey] ?? feKey;
+    if (beCredits[beKey] != null) out[feKey] = beCredits[beKey];
+  }
+  return out;
+}
+
+/* FE 폼 credits → 백엔드 credits(계약 키) */
+function creditsToServer(feCredits = {}) {
+  const out = {};
+  for (const [feKey, v] of Object.entries(feCredits)) {
+    const beKey = CREDIT_KEY_TO_SERVER[feKey] ?? feKey;
+    out[beKey] = toNumber(v);
+  }
+  return out;
+}
+
+/*
+ * 서버 응답(GET /requirements) → 폼.
+ * source!=="user"(미입력·default)면 null → 호출 측이 빈 편집상태로 렌더(로드 실패 아님).
+ * 핵심교양: coreLiberal[{areaNo,areaName,courseCount,credit,target}] ↔ coreAreas (areaNo 기준 위치 매핑).
+ */
+function fromServer(res) {
+  if (!res || res.source !== "user") return null;
+  const core = Array.isArray(res.coreLiberal) ? res.coreLiberal : [];
+  return {
+    ...EMPTY_FORM,
+    credits: creditsFromServer(res.credits),
+    coreAreas: EMPTY_FORM.coreAreas.map((base, i) => {
+      const row = core.find((r) => Number(r.areaNo) === i + 1) ?? {};
+      return {
+        ...base,
+        count: row.courseCount ?? "",
+        credit: row.credit ?? "",
+      };
+    }),
+    /* requiredCourseType / certification 구조는 BE 확정 전 — 로컬 기본값 유지 */
+    examThesis: EXAM_CODE_TO_LABEL[res.graduationExam] ?? EMPTY_FORM.examThesis,
+  };
+}
+
+/*
+ * 폼 → 서버 저장 payload (PUT). draft 는 saveRequirements 가 부착.
+ * coreAreas → coreLiberal[5]. credits/graduationExam 은 계약 키/enum 으로 변환.
+ * ⚠ requiredCourseType(도메인) · certification(구조) 은 BE 확정 필요 → 최소 형태로 전송.
+ */
+function toServer(form) {
+  return {
+    credits: creditsToServer(form.credits),
+    requiredCourseType: null,
+    coreLiberal: form.coreAreas.map((a, i) => ({
+      areaNo: i + 1,
+      areaName: a.area,
+      courseCount: toNumber(a.count),
+      credit: toNumber(a.credit),
+      target: true, // 5영역 모두 이수 대상 (FE에 개별 target 입력 없음)
+    })),
+    certification: {},
+    graduationExam: EXAM_LABEL_TO_CODE[form.examThesis] ?? "NONE",
+  };
+}
+
 function Graduation() {
   const navigate = useNavigate();
 
-  const [form, setForm] = useState(loadForm);
+  const [form, setForm] = useState(loadForm); /* localStorage 로 낙관적 초기화 (서버 응답이 덮어씀) */
   const [saveMessage, setSaveMessage] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+
+  /* 최초 로드: 서버 졸업요건 조회 → source==="user" 면 폼 반영 (아니면 로컬/빈 폼 유지) */
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        const res = await getRequirements();
+        const serverForm = fromServer(res);
+        if (alive && serverForm) setForm(serverForm);
+      } catch {
+        /* 서버 실패 → 로컬 폼 유지 */
+      } finally {
+        if (alive) setLoading(false);
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   const setCredit = (key, value) => {
     setForm((prev) => ({
@@ -160,16 +253,36 @@ function Graduation() {
     })),
   });
 
-  const handleTempSave = () => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(buildPayload()));
-    setSaveMessage("임시 저장되었습니다.");
-    setTimeout(() => setSaveMessage(""), 2000);
+  /* 임시 저장(draft=true): 부분 입력 허용. 서버 실패해도 로컬 캐시는 남긴다. */
+  const handleTempSave = async () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(buildPayload())); /* 로컬 캐시(폴백·타 화면용) */
+    setSaving(true);
+    try {
+      await saveRequirements(toServer(form), { draft: true });
+      setSaveMessage("임시 저장되었습니다.");
+    } catch (err) {
+      setSaveMessage(err?.body?.message || "서버 임시 저장에 실패했어요(로컬에는 저장됨).");
+    } finally {
+      setSaving(false);
+      setTimeout(() => setSaveMessage(""), 2500);
+    }
   };
 
-  const handleSave = () => {
-    /* TODO: 졸업요건 API(Requirement) 연동 — 현재는 mock */
+  /* 최종 제출(draft=false): 핵심교양 5영역 미입력이면 백엔드 400 → 메시지 노출. */
+  const handleSave = async () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(buildPayload()));
-    navigate("/grade");
+    setSaving(true);
+    setSaveMessage("");
+    try {
+      await saveRequirements(toServer(form), { draft: false });
+      navigate("/grade");
+    } catch (err) {
+      setSaveMessage(
+        err?.body?.message ||
+          "저장에 실패했어요. 핵심교양 5개 영역을 모두 입력했는지 확인해주세요."
+      );
+      setSaving(false);
+    }
   };
 
   return (
@@ -342,11 +455,11 @@ function Graduation() {
 
       <div className="button-section">
         {saveMessage && <span className="save-message">{saveMessage}</span>}
-        <button className="btn-temp" onClick={handleTempSave}>
+        <button className="btn-temp" onClick={handleTempSave} disabled={saving || loading}>
           임시 저장
         </button>
-        <button className="btn-save" onClick={handleSave}>
-          저장하기
+        <button className="btn-save" onClick={handleSave} disabled={saving || loading}>
+          {saving ? "저장 중..." : "저장하기"}
         </button>
       </div>
     </div>

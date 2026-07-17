@@ -17,8 +17,8 @@ import "./GpaTrendChart.css";
 
 /* 그래프 좌표계 (viewBox 기준, 반응형은 CSS width:100%가 담당) */
 const VB_W = 760;
-const VB_H = 300;
-const PAD = { top: 34, right: 28, bottom: 40, left: 46 };
+const VB_H = 360;
+const PAD = { top: 40, right: 28, bottom: 44, left: 46 };
 
 /* Y축 도메인: 한국식 4.5 만점 기준 하한 2.0 */
 const Y_MIN = 2.0;

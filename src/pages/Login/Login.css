@@ -102,16 +102,6 @@
 
 /* ---------------- 찾기 링크 ---------------- */
 
-.login-links{
-    display:flex;
-    justify-content:flex-end;
-    align-items:center;
-
-    gap:10px;
-
-    margin-bottom:36px;
-}
-
 .link-btn{
     border:none;
     background:none;
@@ -130,11 +120,7 @@
     text-decoration:underline;
 }
 
-.link-divider{
-    color:#D0D5DD;
 
-    font-size:12px;
-}
 
 /* ---------------- 에러 ---------------- */
 
